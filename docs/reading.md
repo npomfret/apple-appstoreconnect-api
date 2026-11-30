@@ -1,5 +1,33 @@
 # Reading
 
+## Credentials
+
+For the official API, create an App Store Connect API key under **Users and Access →
+Integrations**. Supply its issuer ID, key ID and `.p8` path using the three variables below
+or an [accounts file](#accounts-which-app-store-connect-account-a-command-is-about). The
+key signs a short-lived ES256 token; it is not copied, printed or logged.
+
+```sh
+export ASC_ISSUER_ID='your issuer UUID'
+export ASC_KEY_ID='your key ID'
+export ASC_PRIVATE_KEY_PATH='/absolute/path/to/AuthKey_….p8'
+```
+
+Private API gaps use a browser session cookie; an API key cannot authenticate them. Log in
+to <https://appstoreconnect.apple.com>, open a page, and in DevTools Network filter to
+Fetch/XHR. Right-click any `/iris/v1/...` request and choose **Copy as cURL**, then paste it
+into the gitignored `tmp/curl.txt`. Treat that file as a live credential: anyone holding
+the cookie can act as you until it expires. Sessions last a few hours, so repeat the capture
+when one lapses.
+
+The command is only a way to supply the cookie and account-level headers; the app is always
+an argument, not inferred from the page the request came from. Each command re-reads the file,
+so replacing it with a fresh capture renews the session. Set `ASC_CURL_PATH` to use another
+path, or use `asc status <file>` to inspect a particular capture. Any request method works;
+the file may contain several cURL commands with notes, or a pasted `Cookie:` line instead.
+Account ID, team ID and expiry are decoded from the cookie. The developer portal requires a
+separate capture, described in [Developer portal](#developer-portal-what-capabilities-a-bundle-id-can-have).
+
 ## Accounts: which App Store Connect account a command is about
 
 ```sh

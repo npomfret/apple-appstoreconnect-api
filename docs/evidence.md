@@ -1584,3 +1584,33 @@ separate developer-portal capture that no other host is sent, carrying the one r
 of 4.5.1's schemas — the catalogue of capabilities and services a bundle ID can have. Keep
 it that way. Another base, or a write on any but the first, is an owner decision with a
 recording behind it, not an implementation detail.
+
+## Further official API capabilities
+
+Documented capabilities not yet wrapped here remain available directly from Apple. They
+need an API key — a JWT signed with a `.p8` from
+**Users and Access → Integrations → App Store Connect API** — rather than the browser cookie
+this client uses.
+
+- [App Store Connect API overview](https://developer.apple.com/app-store-connect/api/) —
+  what the official API covers, and the starting point for any "should this be here?" question.
+- [API reference](https://developer.apple.com/documentation/appstoreconnectapi/) — every
+  resource and operation, and the authority the boundary in this repository is checked against.
+- [OpenAPI specification](https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip)
+  — the machine-readable version. The boundary inventory above records the version checked here. `npm run spec:fetch` downloads it and the documentation
+  index into the gitignored `tmp/openapi/`, so "does Apple serve this?" can be answered
+  with `jq` before anything is built.
+- [Creating API keys](https://developer.apple.com/documentation/appstoreconnectapi/creating-api-keys-for-app-store-connect-api)
+  and [generating tokens](https://developer.apple.com/documentation/appstoreconnectapi/generating-tokens-for-api-requests)
+  — how to authenticate against it.
+
+By topic: [app metadata](https://developer.apple.com/documentation/appstoreconnectapi/app-metadata),
+[uploading assets](https://developer.apple.com/documentation/appstoreconnectapi/uploading-assets-to-app-store-connect),
+[review submissions](https://developer.apple.com/documentation/appstoreconnectapi/review-submissions),
+[versions](https://developer.apple.com/documentation/appstoreconnectapi/app-store-versions)
+and [builds](https://developer.apple.com/documentation/appstoreconnectapi/builds),
+[age ratings](https://developer.apple.com/documentation/appstoreconnectapi/age-ratings),
+[users](https://developer.apple.com/documentation/appstoreconnectapi/users) and
+[invitations](https://developer.apple.com/documentation/appstoreconnectapi/user-invitations),
+[Xcode Cloud](https://developer.apple.com/documentation/appstoreconnectapi/xcode-cloud-workflows-and-builds),
+and [TestFlight](https://developer.apple.com/documentation/appstoreconnectapi/testflight).
