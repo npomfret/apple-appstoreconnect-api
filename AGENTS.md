@@ -119,8 +119,10 @@ invariants: `.claude/references/architecture.md`.
 - `src/gap/http.ts`, `src/gap/session.ts`, `src/gap/curl.ts`, `src/official/client.ts`,
   `src/accounts.ts`, `src/shared/log.ts`, `src/shared/errors.ts`, and `src/shared/confirm.ts`
   are security boundaries. Follow their scoped rules and require evidence for changes.
-- The accounts file (`~/.config/asc/accounts.json`, or `ASC_CONFIG`) holds paths, not
-  credentials. Never write a key, a cookie or a token into it, never print an `issuerId` or
+- The accounts file holds paths, not credentials. Its current `ASC_CONFIG` and home-directory
+  discovery are legacy implementation, not the configuration policy: follow the shared
+  explicit-file configuration standard when changing account selection, and migrate rather
+  than extend ambient fallbacks. Never write a key, a cookie or a token into it, never print an `issuerId` or
   `keyId` from it, and never read the `.p8` or capture it points at anywhere but
   `official/client.ts` and `gap/session.ts`.
 

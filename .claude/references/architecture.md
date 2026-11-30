@@ -34,6 +34,16 @@ session captured locally. The two credentials never share a transport or host. T
 service may change without notice, and write evidence varies by operation;
 `docs/evidence.md` is the source of truth.
 
+## Configuration policy and legacy behaviour
+
+The shared explicit-file configuration standard governs changes to account and credential
+selection: supply configuration files at the launcher boundary, validate them there, and
+inject the selected identity and credentials. The environment precedence, home-directory
+accounts-file discovery and built-in capture defaults described below record existing
+legacy implementation in `accounts.ts` and `cli.ts`; they are not policy to extend.
+Migrate those fallbacks when changing the affected configuration boundary, preserving
+credential isolation and refusing incomplete or inconsistent configuration.
+
 ## Directory layout
 
 `src/` is divided by credential, and a module's directory is a claim about which one it may
