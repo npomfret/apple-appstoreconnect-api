@@ -225,7 +225,7 @@
     },
     ".codex/agent-standards/runtime.json": {
       "source": "project and enabled-plugin configuration",
-      "sha256": "2490716b3cd8a28eeb92534c2ad6e6be61c1d1140e5362ee255375880fcf4ca3",
+      "sha256": "1df205bd008952c0c3fc6c2992d60f5ab47bef5c577914dd568ecf9cd800635c",
       "link": false,
       "executable": false
     },
@@ -249,13 +249,13 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "b018ac200ed3719a210a31f56705422831312f41897dd6b5f6504409a4f904ea",
+      "sha256": "cc12f3f4b7d4e1851dc774b7ff78441524ba3e0ee2853d3652c35c262fa30cf4",
       "link": false,
       "executable": false
     },
     ".codex/hooks/agent_standards.py": {
       "source": "templates/codex-hooks.py",
-      "sha256": "b5a9d53b58deb3ee7268151ef2ec8bca2c4c691385e42ae6a1e0c7f8d112c3d7",
+      "sha256": "45073da61b20d8bcd143b8e09cc393ad3f10c34f47a7d77d70ba3d664e27a7d0",
       "link": false,
       "executable": false
     },

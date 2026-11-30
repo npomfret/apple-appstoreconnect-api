@@ -145,7 +145,12 @@ def reminders(root, runtime, event, events):
     folder.mkdir(parents=True, exist_ok=True)
     paths = tuple(dict.fromkeys(path for item in events for path in file_paths(item, root)))
     for rule in runtime["rules"]:
-        matched = False
+        # Cold codex-cli 0.172.0 on Energy (2026-11-30, hooks enabled for the
+        # probe) omitted core.md before this projection and quoted it after.
+        # An empty paths list is Claude's always-on rule, including files with
+        # description-only frontmatter. Inject on startup or the next tool call
+        # after compaction; the session marker prevents repeated delivery.
+        matched = not rule["paths"]
         for path in paths:
             try:
                 relative = path.relative_to(root).as_posix()

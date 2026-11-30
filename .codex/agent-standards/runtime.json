@@ -73,6 +73,11 @@
       "body": "# Apple API, credentials, and audit boundaries\n\n- Do not change an endpoint, include list, filter, fieldset, headers, content type, or\n  JSON:API envelope without a browser capture or explicitly approved probe. Record the\n  evidence level in `docs/evidence.md` and in nearby code comments.\n- All private mutations go through `request()` so `http.write` auditing stays complete, and\n  all official mutations through `OfficialClient.write()` for `official.http.write`.\n  Presigned upload parts may use `uploadPart()` only; never send cookies to storage hosts.\n- Emit audit `start` before a mutation and preserve audit `ok`/`error` outcomes. Scrub\n  cookies, CSRF values, signed query strings, credentials, and response secrets from logs.\n- Irreversible, destructive, or overwriting operations must retain CLI confirmation,\n  clear previews, non-TTY refusal, and explicit `--yes` opt-in.\n- Update `README.md` and the relevant document under `docs/` when command behaviour,\n  evidence, safety, output, or operational assumptions change.\n"
     },
     {
+      "source": ".claude/rules/global.md",
+      "paths": [],
+      "body": "# Global engineering rules\n\n- Search broadly before writing: inspect the owning module, callers, consumers, analogous\n  code, docs, and relevant compiler errors. Reuse or consolidate existing patterns.\n- Grow a weak area into a coherent host for a requirement before adding the requirement.\n  Do not preserve accidental structure with special cases or compatibility scaffolding.\n- A new helper needs a clear owner and a demonstrated reuse case; otherwise improve the\n  existing abstraction or keep logic local.\n- Keep public exports intentional. `src/index.ts` is the library contract; new exports,\n  commands, and output shapes require documentation in the same change.\n- Use `unknown` at untrusted boundaries and narrow it. Avoid casts that hide type\n  errors, non-null assertions, and catch-and-continue behaviour.\n- Make the smallest *coherent* change, then remove superseded paths and dead code.\n- Run `npm run typecheck` after TypeScript changes and `npm run build` before handoff when\n  practical. Report checks honestly, including gaps.\n"
+    },
+    {
       "source": ".claude/rules/typescript.md",
       "paths": [
         "src/**/*.ts"
