@@ -39,7 +39,7 @@
     },
     ".codex/agent-standards/plugins/coding/.claude-plugin/plugin.json": {
       "source": "plugin:coding@npomfret/.claude-plugin/plugin.json",
-      "sha256": "b08c95b49271206e6b4c13bd371437949f44e1cf234f7f4bd94f5fe47429ed06",
+      "sha256": "2b10816eb4ae346ab39fbff4e39dc23ca61cc77611cc2882652a81d4779136ed",
       "link": false,
       "executable": false
     },
@@ -52,12 +52,6 @@
     ".codex/agent-standards/plugins/coding/skills/investigate-failure/SKILL.md": {
       "source": "plugin:coding@npomfret/skills/investigate-failure/SKILL.md",
       "sha256": "a2c75bbb60f12785d9cc6d80cb331f56aceee6b13dc59c7d0fa9b4f5557e19f1",
-      "link": false,
-      "executable": false
-    },
-    ".codex/agent-standards/plugins/coding/skills/runtime-configuration/SKILL.md": {
-      "source": "plugin:coding@npomfret/skills/runtime-configuration/SKILL.md",
-      "sha256": "6e105dc3900beb5b7c06c3e14bd5cbe8b2ae5a6efddcd7cabcd3476b867d81ff",
       "link": false,
       "executable": false
     },
@@ -123,7 +117,7 @@
     },
     ".codex/agent-standards/plugins/teamcity/.claude-plugin/plugin.json": {
       "source": "plugin:teamcity@npomfret/.claude-plugin/plugin.json",
-      "sha256": "69660e0b66c9edefdcd1adbd1db8c4d3576a8c3bf0a970f434337e495ea80111",
+      "sha256": "490e6ebad552f223ccd3419f11fc7b2d52f79bee2313e04ed7a798b254f0a47f",
       "link": false,
       "executable": false
     },
@@ -153,7 +147,7 @@
     },
     ".codex/agent-standards/plugins/teamcity/skills/teamcity/SKILL.md": {
       "source": "plugin:teamcity@npomfret/skills/teamcity/SKILL.md",
-      "sha256": "750bb2b3fe5352bfea04b3714f5edb851df794609f89320bb529cdc7409d9d13",
+      "sha256": "4cf0e0b9893647c8d3f66882e8d279ae77b5dd6a0252d54dbec77e7ce2560220",
       "link": false,
       "executable": false
     },
@@ -189,7 +183,7 @@
     },
     ".codex/agent-standards/plugins/workflow/.claude-plugin/plugin.json": {
       "source": "plugin:workflow@npomfret/.claude-plugin/plugin.json",
-      "sha256": "3fad525b1c3aa488a81dc7fb91069bd715fb876c01e8e8ccdf79807328292be1",
+      "sha256": "6853bc0aae9c7d6342c147aa441810ee1d2bce864ba00e37de7b28b63fd3bd64",
       "link": false,
       "executable": false
     },
@@ -208,6 +202,12 @@
     ".codex/agent-standards/plugins/workflow/skills/review-changes/SKILL.md": {
       "source": "plugin:workflow@npomfret/skills/review-changes/SKILL.md",
       "sha256": "60f6ae042b796ffb4e583f8d5828d8a59ae4975ba7619ce2f69f10693a534ae9",
+      "link": false,
+      "executable": false
+    },
+    ".codex/agent-standards/plugins/workflow/skills/runtime-configuration/SKILL.md": {
+      "source": "plugin:workflow@npomfret/skills/runtime-configuration/SKILL.md",
+      "sha256": "6e105dc3900beb5b7c06c3e14bd5cbe8b2ae5a6efddcd7cabcd3476b867d81ff",
       "link": false,
       "executable": false
     },
@@ -249,7 +249,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "17ddf4137927900379b9ec8874673e132925588f14a724c6bf2cade2e8f7b6ae",
+      "sha256": "b018ac200ed3719a210a31f56705422831312f41897dd6b5f6504409a4f904ea",
       "link": false,
       "executable": false
     },

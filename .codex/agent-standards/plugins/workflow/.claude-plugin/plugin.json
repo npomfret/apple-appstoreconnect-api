@@ -1,7 +1,7 @@
 {
   "name": "workflow",
-  "description": "Delivering and reviewing work: Git landing and worktrees, independent change review, and what quality gates may block",
-  "version": "1.0.14",
+  "description": "Delivering and reviewing work: Git landing and worktrees, independent change review, quality gates and explicit runtime configuration",
+  "version": "1.0.15",
   "author": {
     "name": "npomfret"
   }

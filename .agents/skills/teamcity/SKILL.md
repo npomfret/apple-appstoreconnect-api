@@ -44,9 +44,9 @@ are the reference; this is the part every build must get right.
   suites, browser tests against network fixtures, and iOS or macOS builds and
   tests on simulators. Docker image builds, containers, Compose and isolated
   containerized test services, including databases, are allowed in TeamCity.
-- **Use Docker for service dependencies:** the build-agent machine can run
-  Docker. Integration tests that need PostgreSQL or another external test service
-  must run that dependency in Docker. Builds that need Docker use it; do not
+- **Use Docker for containerized dependencies:** the build-agent machine can run
+  Docker. Integration tests that need PostgreSQL or another containerizable test
+  dependency must run that dependency in Docker. Builds that need Docker use it; do not
   skip those tests, replace their real dependencies with fakes, or use a
   host-installed database to work around an assumed Docker ban.
   The dependencies determine the need, not the suite's label: unit tests,
@@ -57,9 +57,20 @@ are the reference; this is the part every build must get right.
   database in Docker. Isolate each build's containers, database state, ports and
   volumes so concurrent projects and builds cannot interfere. Clean up only the
   build's own resources when it finishes.
-- **Not allowed yet:** tests that reach a deployed server or need live-service
-  credentials. Such a suite stays local, and the settings say so (see "What
-  green means" below).
+- **Authenticated external compatibility tests are allowed** against explicitly
+  designated test-only projects, accounts or deployed test environments. Use
+  controlled test credentials through the shared secret-storage policy and
+  verify the target identity before making changes. Docker or an emulator is
+  not a substitute when the test must establish the real provider's behaviour.
+  Each suite owns its test resources and cleans them up on success and failure;
+  report cleanup failures without hiding the original test failure.
+  If forced termination prevents teardown, recover abandoned suite-owned state
+  at the next startup before seeding or running tests; fail if recovery fails.
+  A suite may exclusively own a whole test project when it needs global fixtures:
+  serialize its CI builds and prohibit concurrent local runs against that project.
+  Keep production, personal and other suites' data out of that project.
+  This does not authorize production data access or mutations against production
+  services; keep those outside ordinary CI verification.
 - The three build agents are one shared Mac (`macstudio.local`, macOS/arm64,
   agents running as `nickpomfret`). A build brings or selects its own toolchain
   and never installs software on the host.
@@ -105,7 +116,7 @@ plus that, for example `EnergyStats_UnitTests`. Use only these names:
 | `Compile (<product>)` | `Compile<Product>` | Compile an independently verified product, such as an optional admin tool, without changing the application's shipping gates. |
 | `Static Checks` | `StaticChecks` | Static policy checks, lint and dependency audit. No test execution. |
 | `Unit Tests` | `UnitTests` | the unit suite, and nothing else |
-| `Integration Tests` | `IntegrationTests` | integration suites against in-process fixtures or isolated test services, including Docker; no deployed live services |
+| `Integration Tests` | `IntegrationTests` | integration suites against in-process fixtures, Docker dependencies or designated test-only external services |
 | `Browser Tests` | `BrowserTests` | Playwright or browser-mode suites against fixtures |
 | `UI Tests (iOS)` | `UiTestsIos` | XCUITest on a simulator, one configuration per platform: `UI Tests (macOS)`, … |
 | `All Checks` | `AllChecks` | the composite. It runs nothing itself, and is the one light per commit. |
@@ -266,7 +277,7 @@ features {
 
 The header comment of `settings.kts` says what a green build proves, how that
 was measured (date, test counts), and what is **deliberately not covered**, such
-as live services or device performance. Docker and database suites are not
+as production services or device performance. Docker and database suites are not
 automatically excluded; describe the suites the build actually runs or omits.
 Nobody should be able to read a green light as more than it is.
 
