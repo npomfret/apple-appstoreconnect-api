@@ -1,6 +1,6 @@
 ---
 name: runtime-configuration
-description: How code gets settings, credentials and identity. Use when adding a setting or flag, connecting to a service, reading an API key, service account or endpoint, touching .env or environment variables, choosing which account or project is used, or handling secrets. Applies to servers, scripts and native or client apps. Not for TeamCity token handling.
+description: How code gets settings, credentials and identity. Use when adding a setting or flag, connecting to a service, reading an API key, service account or endpoint, touching .env or environment variables, choosing which account or project is used, or handling secrets. Applies to servers, scripts and native or client apps. Not for build-server token handling.
 ---
 
 # Runtime configuration
@@ -22,6 +22,5 @@ A credential is never committed, and never kept on one machine only. It lives in
 - Keep the link inside `secrets/`, never at the repo root: `docker build` stats every file in its context, and a secret at the root is one `.dockerignore` edit away from shipping inside an image.
 - Quote the path. It contains a space, and the `~`s in `com~apple~CloudDocs` are literal: use `"$HOME/Library/Mobile Documents/…"`, not a bare `~/…`.
 - iCloud can evict a file to a placeholder, so a read may block while macOS fetches it back, or fail offline. The copy also syncs to Apple, so a credential is retired by revoking it where it was issued; deleting the file does not.
-- The TeamCity access key is the shared one, in `projects/teamcity/`.
 
 *Generated from `npomfret/agent-standards`. Edit the standard there, not this copy.*

@@ -19,6 +19,6 @@ Passing tests do not replace review.
 
 ## Rule sources by change type
 
-The reviewer loads the applicable skill before judging, by what the diff touches: tests (`test-design`, plus `browser-testing` or `ios-ui-testing`), UI (`ui-implementation`, `web-factoring`), SQL or schema (`database`), logging or error paths (`auditing`), scripts (`scripting`), configuration or secrets (`runtime-configuration`), HTTP (`http-boundaries`), async or cached state (`stateful-workflows`), structure and dependencies (`application-design`), CI (`teamcity`), gates and lint (`verification-gates`).
+The reviewer loads the applicable skill before judging, by what the diff touches: tests (`test-design`, plus `browser-testing` or `ios-ui-testing`), UI (`ui-implementation`, `web-factoring`), SQL or schema (`database`), logging or error paths (`auditing`), scripts (`scripting`), configuration or secrets (`runtime-configuration`), HTTP (`http-boundaries`), async or cached state (`stateful-workflows`), structure and dependencies (`application-design`), CI (the project’s applicable build-configuration skill), gates and lint (`verification-gates`).
 
 *Generated from `npomfret/agent-standards`. Edit the standard there, not this copy.*

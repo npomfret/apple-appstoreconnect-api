@@ -38,6 +38,7 @@ directory. Its folder is the repository root for revision lookups:
 
 Usage:
     teamcity.py status              # every configuration, green or red
+    teamcity.py projects            # server projects and their build configurations
     teamcity.py failures            # failed tests on the red legs
     teamcity.py failures --build 1939
     teamcity.py queue               # what is waiting and what is running
@@ -186,6 +187,7 @@ BUILD_TESTS = (
 # TeamCity deletes or rewrites — and needed again afterwards to prove the server
 # still holds what the DSL says.
 PROJECT_BUILD_TYPES = "app/rest/projects/id:{project}?fields=buildTypes(buildType(id,name))"
+SERVER_PROJECTS = "app/rest/projects?locator=count:10000&fields=count,project(id,name,parentProjectId,buildTypes(buildType(id,name)))"
 BUILD_TYPE_SETTINGS = "app/rest/buildTypes/id:{id}"
 # Not in the default field set, and what a DSL must carry to rename a configuration
 # without TeamCity deleting it and restarting its build counter.
@@ -995,6 +997,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command")
 
     sub.add_parser("status", help="the newest build of every configuration, and what it tested")
+    sub.add_parser("projects", help="list server projects and their build configurations as JSON")
 
     failures = sub.add_parser("failures", help="failed tests and build problems on the red legs")
     failures.add_argument(
@@ -1108,6 +1111,9 @@ def main() -> int:
                 return 0
             result = client.send(action)
             print(f"{action.description}: id {result.get('id', '?')} {result.get('webUrl', '')}".rstrip())
+        return 0
+    if args.command == "projects":
+        print(json.dumps(get(SERVER_PROJECTS), indent=2))
         return 0
     if args.command == "failures":
         return show_failures(args.build, args.count)

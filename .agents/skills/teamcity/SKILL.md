@@ -22,6 +22,8 @@ are the reference; this is the part every build must get right.
   `python3 scripts/teamcity.py <command>`. It opens an SSH tunnel to the
   TeamCity container on `snowmonkey.co.uk` and calls the REST API from there.
   The `teamcity-builds` skill lists its commands and the triage workflow.
+- Retain test-wait audit records for successful and failed waits in TeamCity
+  build logs so timings and timeout frequency can be compared across builds.
 - **Never through a browser,** and never with `curl` at
   `https://ci.snowmonkey.co.uk`. The UI and `/app/rest` both sit behind Google
   sign-in, and an agent has no Google session, so either way ends at a login

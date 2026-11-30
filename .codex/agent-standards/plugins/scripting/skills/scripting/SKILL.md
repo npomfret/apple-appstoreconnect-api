@@ -10,7 +10,7 @@ Keep command-line tooling predictable for people, agents and CI.
 - Use shell for glue; use the project's scripting language, or Python's standard library, for data processing and substantial decisions. Keep one scripting language besides shell.
 - Keep maintained scripts in `scripts/`, beside the part they serve when appropriate. Register runnable scripts in the project's command list and name agent entry points in `AGENTS.md`.
 - Keep uncommitted ad hoc scripts in the gitignored root `tmp/ad-hoc-scripts/`, with descriptive names, purpose and usage. Inspect that directory and the maintained script catalogue before creating new automation. Reuse or extend existing operations.
-- Common tasks such as TeamCity queries, releases and audit-log collection must have maintained, checked-in scripts or named project command targets. Where package scripts are used, keep substantial implementation in script files. Promote recurring ad hoc work into the maintained tooling.
+- Common tasks such as releases and audit-log collection must have maintained, checked-in scripts or named project command targets. Where package scripts are used, keep substantial implementation in script files. Promote recurring ad hoc work into the maintained tooling.
 - Resolve paths from the script's own location. Generated output belongs under ignored paths. A committed script needs no per-script approval rule.
 
 ### Interface
