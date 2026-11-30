@@ -117,19 +117,19 @@
     },
     ".codex/agent-standards/plugins/task-files/.claude-plugin/plugin.json": {
       "source": "plugin:task-files@npomfret/.claude-plugin/plugin.json",
-      "sha256": "14a24b6f004780439c8270b512af201950ccd718e9091782d29bb2a82030fd3b",
+      "sha256": "bdea405949b6c086f6ec01b848db62bb9a6890ee4e0511c17618dab2d5f34bdf",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/task-files/skills/task-files/SKILL.md": {
       "source": "plugin:task-files@npomfret/skills/task-files/SKILL.md",
-      "sha256": "70c1e4f329a434f07b58a4f04561732aed2f137fdb73093ec5fef5bc87d35929",
+      "sha256": "9de9fad6398e31799025783de795d738e5e3b8ba7840af75520a914900ac7ab1",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/teamcity/.claude-plugin/plugin.json": {
       "source": "plugin:teamcity@npomfret/.claude-plugin/plugin.json",
-      "sha256": "ed83b0f779c724768d3511111700ed6405106b211b4904b0177131030fffe5b8",
+      "sha256": "eef0185d719cceb0f5bea4f99812abbabe40d984ac8d7d798d1154347514bc3c",
       "link": false,
       "executable": false
     },
@@ -159,7 +159,7 @@
     },
     ".codex/agent-standards/plugins/teamcity/skills/teamcity/SKILL.md": {
       "source": "plugin:teamcity@npomfret/skills/teamcity/SKILL.md",
-      "sha256": "b6dfeab9247b0313b25b58c1d9760776ee0c6ae737dbde8a9d82c95653d587e4",
+      "sha256": "b055346e802671fa6ff53563e640b70ffa13d8fc57e9286b4aa050db789ec179",
       "link": false,
       "executable": false
     },
@@ -195,7 +195,7 @@
     },
     ".codex/agent-standards/plugins/workflow/.claude-plugin/plugin.json": {
       "source": "plugin:workflow@npomfret/.claude-plugin/plugin.json",
-      "sha256": "37bdc4a0f9e59dd0bc6dadde0f19958ecb19c9f95e3e58522dee0cb9e25a295c",
+      "sha256": "85757f2c963acac33795c5008ca30c156c5cc50300769ec7d865a69bb53fd422",
       "link": false,
       "executable": false
     },
@@ -207,7 +207,7 @@
     },
     ".codex/agent-standards/plugins/workflow/skills/git-delivery/SKILL.md": {
       "source": "plugin:workflow@npomfret/skills/git-delivery/SKILL.md",
-      "sha256": "f679db90417475eec68c66dad737a09ba5d3477c1444057d2e5225ca9283dcf7",
+      "sha256": "d58ded3fdd038586c23eb0e196f8645269aaebcef1d04e8759c466bad6f6fff4",
       "link": false,
       "executable": false
     },
@@ -255,7 +255,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "25bf52bd30e4826542c56f6ebc87ec5aea62f453cb6f27db97d40d154c68b469",
+      "sha256": "1c8930fe7b8c19f7c24b1cb4a798283f9900407c5ee070142a7d078b44959799",
       "link": false,
       "executable": false
     },
