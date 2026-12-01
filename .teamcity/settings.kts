@@ -77,6 +77,9 @@ fun BuildType.checkoutAndToolchain(workspace: String) {
 val compile = BuildType {
     id("Compile")
     name = "Compile"
+    // CI moved to the estate Jenkins (see Jenkinsfile). Paused here, not deleted:
+    // reverting this keeps TeamCity as the fallback with its history.
+    paused = true
     description = "Production library and CLI plus every TypeScript test source; runs no tests."
     checkoutAndToolchain("appstoreconnect-bot-compile")
     
@@ -89,6 +92,9 @@ val compile = BuildType {
 val checks = BuildType {
     id("Checks")
     name = "Checks"
+    // CI moved to the estate Jenkins (see Jenkinsfile). Paused here, not deleted:
+    // reverting this keeps TeamCity as the fallback with its history.
+    paused = true
     description = "Type check and compile. Runs no suite, so it can finish beside Tests on an " +
         "agent that would otherwise idle."
     checkoutAndToolchain("appstoreconnect-bot-checks")
@@ -103,6 +109,9 @@ val checks = BuildType {
 val tests = BuildType {
     id("Tests")
     name = "Tests"
+    // CI moved to the estate Jenkins (see Jenkinsfile). Paused here, not deleted:
+    // reverting this keeps TeamCity as the fallback with its history.
+    paused = true
     description = "The unit suite and nothing else, so per-test history hangs off a build that " +
         "does not also type check."
     checkoutAndToolchain("appstoreconnect-bot-tests")
@@ -133,6 +142,9 @@ val tests = BuildType {
 val verify = BuildType {
     id("Verify")
     name = "Verify"
+    // CI moved to the estate Jenkins (see Jenkinsfile). Paused here, not deleted:
+    // reverting this keeps TeamCity as the fallback with its history.
+    paused = true
     description = "Runs nothing. One answer to \"did this commit pass\", so nobody reads two " +
         "configurations to find out."
     type = BuildTypeSettings.Type.COMPOSITE
