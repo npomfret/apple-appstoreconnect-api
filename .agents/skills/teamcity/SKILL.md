@@ -252,6 +252,8 @@ features {
 
 ### Apple builds
 
+- For Ship version selection, archive stamps and exact-build recovery, use the
+  `apple-shipping` skill as well as the project's release instructions.
 - **Each project owns its simulators.** Never share a device with another
   project, and pin the OS in the destination.
 - **Isolate DerivedData and temp output** under the build's temp dir.

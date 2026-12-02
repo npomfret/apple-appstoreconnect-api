@@ -38,16 +38,18 @@ class TeamCityClient:
     clock: Callable[[], float]
     log: Callable[[str], object]
 
-    def request(self, method: str, path: str, body: str | None) -> dict:
-        # Both the credential and JSON body travel through curl's stdin config.
+    def request(self, method: str, path: str, body: str | None, *, media_type: str = "application/json") -> dict | str:
+        if media_type not in ("application/json", "text/plain"):
+            raise ValueError("TeamCity requests support JSON or plain text")
+        # Both the credential and body travel through curl's stdin config.
         token = self.token_reader()
         config = (
             f'header = "Authorization: Bearer {token}"\n'
-            'header = "Accept: application/json"\n'
+            f'header = "Accept: {media_type}"\n'
             f'request = "{method}"\n'
         )
         if body is not None:
-            config += 'header = "Content-Type: application/json"\n'
+            config += f'header = "Content-Type: {media_type}"\n'
             config += f"data = {json.dumps(body)}\n"
         remote = shlex.join([
             "docker", "exec", "-i", self.container, "curl", "--silent",
@@ -76,6 +78,8 @@ class TeamCityClient:
                 f"TeamCity {method} {path} failed ({result.returncode}): {detail}\n"
                 "Inspect the build and queue before retrying a state change."
             )
+        if media_type == "text/plain":
+            return result.stdout.strip()
         try:
             return json.loads(result.stdout) if result.stdout.strip() else {}
         except json.JSONDecodeError:

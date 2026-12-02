@@ -141,19 +141,21 @@ def test_mutation_receipt_must_keep_the_requested_identity_without_retry(operati
     assert len(calls) == 1
 
 
-@pytest.mark.parametrize("method,path,body", [
-    ("POST", "app/rest/buildQueue", {"buildType": {"id": "Example_Checks"}, "comment": {"text": 'a "quote"\n\\café'}}),
-    ("PUT", "app/rest/buildQueue/order/last", {"id": 42}),
+@pytest.mark.parametrize("method,path,body,media_type", [
+    ("POST", "app/rest/buildQueue", {"buildType": {"id": "Example_Checks"}, "comment": {"text": 'a "quote"\n\\café'}}, "application/json"),
+    ("PUT", "app/rest/buildQueue/order/last", {"id": 42}, "application/json"),
+    ("PUT", "app/rest/projects/id:Example/archived", "true", "text/plain"),
 ])
-def test_actual_curl_receives_method_json_and_auth_from_stdin(method, path, body):
+def test_actual_curl_receives_method_body_media_type_and_auth_from_stdin(method, path, body, media_type):
     observed = []
 
     class Handler(BaseHTTPRequestHandler):
         def handle_operation(self):
             self.connection.settimeout(0.5)
-            observed.append((self.command, self.path, self.headers["Content-Type"],
-                             self.headers["Authorization"], json.loads(self.rfile.read(int(self.headers["Content-Length"])))))
-            response = b'{"id": 42}'
+            received = self.rfile.read(int(self.headers["Content-Length"]))
+            observed.append((self.command, self.path, self.headers["Content-Type"], self.headers["Accept"],
+                             self.headers["Authorization"], json.loads(received) if media_type == "application/json" else received.decode()))
+            response = b'{"id": 42}' if media_type == "application/json" else b'true\n'
             self.send_response(200)
             self.send_header("Content-Length", str(len(response)))
             self.end_headers()
@@ -180,11 +182,21 @@ def test_actual_curl_receives_method_json_and_auth_from_stdin(method, path, body
         client = TeamCityClient("unused", "teamcity", f"http://127.0.0.1:{server.server_port}",
                                 lambda: "fake-secret", run, lambda: 0.0, lambda _: None)
         try:
-            assert client.request(method, path, json.dumps(body)) == {"id": 42}
+            payload = json.dumps(body) if media_type == "application/json" else body
+            assert client.request(method, path, payload, media_type=media_type) == ({"id": 42} if media_type == "application/json" else "true")
         finally:
             worker.join(0.6)
         assert not worker.is_alive()
-    assert observed == [(method, f"/{path}", "application/json", "Bearer fake-secret", body)]
+    assert observed == [(method, f"/{path}", media_type, media_type, "Bearer fake-secret", body)]
+
+
+def test_invalid_media_type_never_reads_credentials_or_starts_transport():
+    def unexpected(*args, **kwargs):
+        pytest.fail("Invalid media type reached the credential or transport boundary")
+
+    client = TeamCityClient("unused", "teamcity", "http://localhost:8111", unexpected, unexpected, lambda: 0.0, unexpected)
+    with pytest.raises(ValueError, match="JSON or plain text"):
+        client.request("PUT", "app/rest/projects/id:Example/archived", "true", media_type='text/plain\r\nX-Other: injected')
 
 
 def test_transport_failure_is_redacted_and_never_retried():
