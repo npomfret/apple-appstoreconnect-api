@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -B \"$(git rev-parse --show-toplevel)/.codex/hooks/agent_standards.py\" # agent-standards-content-sha256:82513c22261549cda4374db2912b80ffc3cc06670df17a3af7752ee236e2efef",
+            "command": "python3 -B \"$(git rev-parse --show-toplevel)/.codex/hooks/agent_standards.py\" # agent-standards-content-sha256:65eafe6d81261305644fb11c9aa8772e411b236c7c8eaa0c493502eae315eedd",
             "timeout": 600
           }
         ]
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -B \"$(git rev-parse --show-toplevel)/.codex/hooks/agent_standards.py\" # agent-standards-content-sha256:82513c22261549cda4374db2912b80ffc3cc06670df17a3af7752ee236e2efef",
+            "command": "python3 -B \"$(git rev-parse --show-toplevel)/.codex/hooks/agent_standards.py\" # agent-standards-content-sha256:65eafe6d81261305644fb11c9aa8772e411b236c7c8eaa0c493502eae315eedd",
             "timeout": 600
           }
         ]
@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -B \"$(git rev-parse --show-toplevel)/.codex/hooks/agent_standards.py\" # agent-standards-content-sha256:82513c22261549cda4374db2912b80ffc3cc06670df17a3af7752ee236e2efef",
+            "command": "python3 -B \"$(git rev-parse --show-toplevel)/.codex/hooks/agent_standards.py\" # agent-standards-content-sha256:65eafe6d81261305644fb11c9aa8772e411b236c7c8eaa0c493502eae315eedd",
             "timeout": 600
           }
         ]
@@ -39,7 +39,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -B \"$(git rev-parse --show-toplevel)/.codex/hooks/agent_standards.py\" # agent-standards-content-sha256:82513c22261549cda4374db2912b80ffc3cc06670df17a3af7752ee236e2efef",
+            "command": "python3 -B \"$(git rev-parse --show-toplevel)/.codex/hooks/agent_standards.py\" # agent-standards-content-sha256:65eafe6d81261305644fb11c9aa8772e411b236c7c8eaa0c493502eae315eedd",
             "timeout": 600
           }
         ]

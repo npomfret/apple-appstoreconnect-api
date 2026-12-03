@@ -1,8 +1,0 @@
-{
-  "name": "teamcity",
-  "description": "TeamCity standards, diagnostics and build operations for the shared ci.snowmonkey.co.uk server",
-  "version": "1.0.39",
-  "author": {
-    "name": "npomfret"
-  }
-}

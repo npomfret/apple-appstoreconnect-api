@@ -45,7 +45,7 @@
     "sessionUrl": false
   },
   "enabledPlugins": {
-    "teamcity@npomfret": true,
+    "teamcity@npomfret": false,
     "task-files@npomfret": true,
     "webstorm@npomfret": true,
     "auditing@npomfret": true,
@@ -66,7 +66,8 @@
     "ui@npomfret": false,
     "workflow@npomfret": true,
     "localization@npomfret": false,
-    "apple-shipping@npomfret": false
+    "apple-shipping@npomfret": false,
+    "jenkins@npomfret": true
   },
   "enabledMcpjsonServers": ["webstorm"],
   "extraKnownMarketplaces": {

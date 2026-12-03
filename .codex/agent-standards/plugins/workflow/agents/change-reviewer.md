@@ -1,7 +1,7 @@
 ---
 name: change-reviewer
 description: Independent reviewer for a finished change before it is committed. Delegate when behaviour, refactor, test, configuration or tooling work is ready to commit and no project reviewer fits. Give it the success criteria, file list or revision range, and the diff. Returns substantive findings with evidence.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, Skill
 skills:
   - review-changes
   - verification-gates
