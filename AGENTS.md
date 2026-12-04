@@ -35,5 +35,5 @@ Canonical commands: `npm ci`, `npm run typecheck`, `npm run build`, `npm test`, 
 Also read these always-on project rules before work: [global](.claude/rules/global.md).
 In Codex, use native skills and specialists for equivalent Claude invocations; referenced `.claude/` files remain canonical project knowledge.
 
-*Managed by `npomfret/agent-standards`; edit the shared sources there.*
+*Edit shared agent skills and standards at their source in [agent-standards](https://github.com/npomfret/agent-standards).*
 <!-- agent-standards:end -->
