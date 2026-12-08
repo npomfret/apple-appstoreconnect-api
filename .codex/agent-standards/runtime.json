@@ -52,6 +52,20 @@
         }
       ]
     },
+    "workflow@npomfret": {
+      "SessionStart": [
+        {
+          "matcher": "startup",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/prune_worktrees_hook.py\"",
+              "timeout": 90
+            }
+          ]
+        }
+      ]
+    },
     "project": {}
   },
   "rules": [
