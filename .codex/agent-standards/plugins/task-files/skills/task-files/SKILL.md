@@ -7,7 +7,7 @@ Use one committed task file for planned work, and for unplanned work whose probl
 
 Substantial work must have an accompanying, updated task file. An appropriate concise commit message identifies the change and its purpose. The task file can replace a detailed commit message by carrying the rationale, decisions, progress and verification evidence.
 
-Keep optional work out of the current task and its acceptance criteria. Surface verified important incidental bugs, missing meaningful tests and security flaws prominently and record them in separate visible task files; speculative nits do not create tasks. Required callers, tests and migrations remain in scope.
+Keep optional work out of the current task and its acceptance criteria. Do not invent low-value work: just-in-case tasks, pedantic nits and fixes for problems that may never happen do not create tasks. Surface follow-up work well worth doing, such as verified important incidental bugs, missing meaningful tests and security flaws, prominently, and create a separate task file for it only when the user agrees. Required callers, tests and migrations remain in scope.
 
 - A task file records intent and evidence, not a decided design. Whoever implements it re-checks its claims about existing code, and treats any claim that justifies new code as a hypothesis to verify, before relying on them. Support such a claim with the checked source and callers.
 - Place `<slug>.md` in the nearest relevant `tasks/` folder, usually at the project root. More complex projects may also have `tasks/` folders in relevant subdirectories, such as `client/tasks/` and `server/tasks/`. Keep existing useful naming/grouping conventions; other documentation belongs in `docs/`.
