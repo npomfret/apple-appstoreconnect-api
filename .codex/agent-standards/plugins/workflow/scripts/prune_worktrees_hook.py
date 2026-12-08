@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# prune_worktrees.py bounds itself: 15 s remote listing, 20 s removal budget, one 30 s removal in progress.
+# prune_worktrees.py starts nothing after its 20 s budget, so it ends within one more 30 s removal; 80 s leaves margin under the 90 s hook timeout.
 PRUNE_TIMEOUT = 80
 
 
@@ -54,12 +54,18 @@ def context():
         return (f"prune_worktrees.py exited {done.returncode} at session start. Tell the user. Its output, "
                 f"whose first line is its audit log when it got far enough to write one:\n{tail}")
     log = Path(done.stdout.strip())
-    abandoned = sum(" worktree-abandoned " in line for line in log.read_text().splitlines())
+    lines = log.read_text().splitlines()
+    abandoned = sum(" worktree-abandoned " in line for line in lines)
+    deferred = sum(" worktree-deferred " in line for line in lines)
+    notes = []
     if abandoned:
-        return (f"{abandoned} git worktree(s) hold uncommitted or unlanded work and have been idle for a week; their "
-                f"paths are on the worktree-abandoned lines of {log}. Tell the user, and land or delete them only "
-                "with their agreement.")
-    return None
+        notes.append(f"{abandoned} git worktree(s) hold uncommitted or unlanded work and have been idle for a week; their "
+                     f"paths are on the worktree-abandoned lines of {log}. Tell the user, and land or delete them only "
+                     "with their agreement.")
+    if deferred:
+        notes.append(f"The worktree prune ran out of its time budget and left {deferred} worktree(s) for the next session "
+                     f"(worktree-deferred lines of {log}). Tell the user, so a backlog that never clears is noticed.")
+    return "\n\n".join(notes) or None
 
 
 def main():

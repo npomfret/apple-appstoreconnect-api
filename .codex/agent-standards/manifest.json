@@ -165,7 +165,7 @@
     },
     ".codex/agent-standards/plugins/workflow/.claude-plugin/plugin.json": {
       "source": "plugin:workflow@npomfret/.claude-plugin/plugin.json",
-      "sha256": "7d807d47056f868fc7d1e9c733bfcb4265f7dcb28094cc59f0bd97b2ea57a236",
+      "sha256": "f1d4fe4d75de3605db33f1c91096e83011ca38758cbd38adedca99a4de85613c",
       "link": false,
       "executable": false
     },
@@ -183,13 +183,13 @@
     },
     ".codex/agent-standards/plugins/workflow/scripts/prune_worktrees.py": {
       "source": "plugin:workflow@npomfret/scripts/prune_worktrees.py",
-      "sha256": "4a57520ef07bc84b8024e950ba172b2cc4bab16de19bff4184560bd64c1e0f86",
+      "sha256": "5b5bcfaaf713d2e64b09f953a676b0a05216696cd2f1236a248f3aeb638bd3f9",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/workflow/scripts/prune_worktrees_hook.py": {
       "source": "plugin:workflow@npomfret/scripts/prune_worktrees_hook.py",
-      "sha256": "164018ceea2ec64bcabe95f3e323ecd51ecfc6d18b5000bbfa74430dbaffc8d5",
+      "sha256": "89810d16e015d0000c8ae1ca166156ccf323fb289eb6ee455c10fd233dd5a922",
       "link": false,
       "executable": false
     },
@@ -249,7 +249,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "de08d3846a84a98dc7febd2cae99e1ce2b2429c065ed566cf08ac9dc501546a7",
+      "sha256": "68b5b9c7515559e2e6fc29eb89d925cd88d60fb898d95e9206f194f940fb8ea8",
       "link": false,
       "executable": false
     },

@@ -24,7 +24,21 @@ always blocks it. A package manager's clone, such as Xcode's
 SourcePackages/checkouts in a build folder, does not. Anything kept for work is
 reported as abandoned once idle for --stale-days.
 
-Removals stop after a time budget; the rest wait for the next run. Each run
+Claude Code (2.1.334 on) also removes stale worktrees at startup
+(cleanupStaleAgentWorktrees), but only its own agent-* worktrees on
+worktree-agent-* branches, only when the repository root is trusted, and never
+locked ones. It did not clear the 92 found in super-funmax-music on 2026-12-07,
+for reasons its logs do not record, and it does not cover tmp/worktrees, Codex
+sessions or worktrees made with `git worktree add`. The two run side by side:
+this prune honours the locks Claude Code puts on worktrees in use, and one the
+built-in removes first simply stops being listed.
+
+The workflow plugin is enabled user-wide, so its hook runs this in every git
+checkout whose root tmp/ is ignored, the convention managed projects follow.
+
+A time budget bounds each run: a finished worktree is removed as soon as it is
+judged, and past the budget nothing more is examined or removed, so every run
+makes progress and the rest wait for the next run. Each run
 writes its own audit log under the repository's tmp/logs and prints only its
 path. Exits 1 when anything could not be removed or the run failed, and 2 on
 invalid usage. The workflow plugin runs it with --yes at every session start.
@@ -57,8 +71,8 @@ from typing import Callable, Iterator
 GIT_TIMEOUT = 30
 # `git ls-remote --heads origin` to GitHub took 0.52-0.57 s (measured 2026-12-08).
 LS_REMOTE_TIMEOUT = 15
-# Bounds session start; the hook's 90 s timeout covers this, one remote listing and one removal in progress.
-REMOVAL_BUDGET_SECONDS = 20
+# Bounds the whole run, inventory included: past it nothing new starts, so a run ends within it plus one 30 s removal.
+RUN_BUDGET_SECONDS = 20
 LEFTOVER_ROOTS = (Path(".claude") / "worktrees", Path("tmp") / "worktrees")
 EDITOR_LITTER = {".DS_Store", ".idea"}
 REMOVABLE = ("remove", "remnant")
@@ -129,17 +143,23 @@ def registered(repo: Path) -> list[Listed]:
 class RemoteBranches:
     """Whether a commit is on a remote's live default branch, listing each remote once per run."""
 
-    def __init__(self, repo: Path, logger: logging.Logger):
+    def __init__(self, repo: Path, logger: logging.Logger, deadline: float = float("inf"),
+                 clock: Callable[[], float] = time.monotonic):
         self.repo = repo
         self.logger = logger
+        self.deadline = deadline
+        self.clock = clock
         self.names = git(repo, "remote").split()
         self.listed: dict[str, tuple[str, str] | None] = {}
 
     def default(self, remote: str) -> tuple[str, str] | None:
         """The remote's default branch and its live tip, ('', '') for an empty remote, None when it cannot be listed."""
+        left = self.deadline - self.clock()
+        if remote not in self.listed and left <= 0:
+            return None
         if remote not in self.listed:
             try:
-                out = git(self.repo, "ls-remote", "--symref", remote, "HEAD", timeout=LS_REMOTE_TIMEOUT)
+                out = git(self.repo, "ls-remote", "--symref", remote, "HEAD", timeout=max(1.0, min(LS_REMOTE_TIMEOUT, left)))
                 branch = tip = ""
                 for line in out.splitlines():
                     value, _, name = line.partition("\t")
@@ -219,14 +239,13 @@ def checkout_work(checkout: Path) -> str | None:
     if (checkout / ".git").is_file() or (checkout / ".git").is_symlink():
         return "another repository's linked worktree or submodule"
     try:
-        changes = git(checkout, "status", "--porcelain", "--untracked-files=all", "--ignore-submodules=none").splitlines()
-        hidden = [line for line in git(checkout, "ls-files", "-v").splitlines() if line[:1].islower() or line[:1] == "S"]
+        changes = uncommitted(checkout)
         unpushed = git(checkout, "rev-list", "--max-count=1", "HEAD", "--branches", "--not", "--remotes").strip()
         stashed = quiet_run(["git", "-C", str(checkout), "rev-parse", "-q", "--verify", "refs/stash"]).returncode == 0
     except (GitError, subprocess.TimeoutExpired) as error:
         return f"cannot be read: {error}"
     return ", ".join(part for part in (
-        "uncommitted changes" if changes or hidden else "",
+        changes,
         "commits on none of its remotes" if unpushed else "",
         "a stash" if stashed else "",
     ) if part) or None
@@ -238,6 +257,17 @@ def nested_work(folder: Path, checkouts: list[Path]) -> str | None:
         if work:
             return f"the git checkout {checkout.relative_to(folder)} holds {work}"
     return None
+
+
+def uncommitted(tree: Path) -> str:
+    """The worktree's uncommitted work, untracked files counted whatever status.showUntrackedFiles says, or ''."""
+    changes = [line for line in git(
+        tree, "status", "--porcelain", "--untracked-files=all", "--ignore-submodules=none").splitlines() if line]
+    hidden = [line for line in git(tree, "ls-files", "-v").splitlines() if line[:1].islower() or line[:1] == "S"]
+    return ", ".join(part for part in (
+        f"{len(changes)} uncommitted or untracked" if changes else "",
+        f"{len(hidden)} marked assume-unchanged or skip-worktree" if hidden else "",
+    ) if part)
 
 
 def ignored_paths(tree: Path) -> list[str]:
@@ -269,9 +299,10 @@ def owner(folder: Path, common: Path) -> str:
 
 
 def inventory(
-    repo: Path, now: float, idle_hours: float, stale_days: float, busy: set[Path], branches: RemoteBranches
-) -> list[Worktree]:
-    found: list[Worktree] = []
+    repo: Path, now: float, idle_hours: float, stale_days: float, busy: set[Path], branches: RemoteBranches,
+    deadline: float = float("inf"), clock: Callable[[], float] = time.monotonic,
+) -> Iterator[Worktree]:
+    """Each worktree's verdict, one at a time, so a caller can act on it before the next is examined."""
     common = Path(git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()).resolve()
     roots = sorted({(repo / root).resolve() for root in LEFTOVER_ROOTS})
     listed = registered(repo)
@@ -280,72 +311,70 @@ def inventory(
         tree, branch = entry.path, entry.branch
         if not tree.exists():
             continue
+        if clock() >= deadline:
+            yield Worktree(tree, "deferred", "time budget spent", branch)
+            continue
         if not any(within(tree, place) for place in [repo, *roots]):
-            found.append(Worktree(tree, "kept", "outside the checkout, so another tool's", branch))
+            yield Worktree(tree, "kept", "outside the checkout, so another tool's", branch)
             continue
         if holds(tree, busy):
-            found.append(Worktree(tree, "kept", "a process works inside it", branch))
+            yield Worktree(tree, "kept", "a process works inside it", branch)
             continue
         if entry.locked:
-            found.append(Worktree(tree, "kept", "locked", branch))
+            yield Worktree(tree, "kept", "locked", branch)
             continue
         if holds(tree, listed_paths - {tree}):
-            found.append(Worktree(tree, "kept", "another worktree sits inside it", branch))
+            yield Worktree(tree, "kept", "another worktree sits inside it", branch)
             continue
         idle = now - last_touched(tree)
-        changes = [line for line in git(
-            tree, "status", "--porcelain", "--untracked-files=all", "--ignore-submodules=none").splitlines() if line]
-        hidden = [line for line in git(tree, "ls-files", "-v").splitlines() if line[:1].islower() or line[:1] == "S"]
         state, why, _ = branches.landing(tree)
-        work = ", ".join(part for part in (
-            f"{len(changes)} uncommitted or untracked" if changes else "",
-            f"{len(hidden)} marked assume-unchanged or skip-worktree" if hidden else "",
-            why if state == "unlanded" else "",
-        ) if part)
+        work = ", ".join(part for part in (uncommitted(tree), why if state == "unlanded" else "") if part)
         if not work and idle >= idle_hours * 3600:
             work = checkout_in(tree) or ""
         if work:
-            found.append(Worktree(tree, "abandoned" if idle >= stale_days * 86400 else "kept", work, branch))
+            yield Worktree(tree, "abandoned" if idle >= stale_days * 86400 else "kept", work, branch)
         elif state == "unknown":
-            found.append(Worktree(tree, "kept", why, branch))
+            yield Worktree(tree, "kept", why, branch)
         elif idle < idle_hours * 3600:
-            found.append(Worktree(tree, "kept", f"idle {idle / 3600:.1f}h", branch))
+            yield Worktree(tree, "kept", f"idle {idle / 3600:.1f}h", branch)
         else:
-            found.append(Worktree(tree, "remove", f"{why}, idle {idle / 3600:.0f}h", branch))
+            yield Worktree(tree, "remove", f"{why}, idle {idle / 3600:.0f}h", branch)
     for folder in sorted(entry for root in roots if root.is_dir() for entry in root.iterdir()):
         if folder in listed_paths:
             continue
+        if clock() >= deadline:
+            yield Worktree(folder, "deferred", "time budget spent")
+            continue
         if folder.is_symlink():
-            found.append(Worktree(folder, "kept", "a symlink"))
+            yield Worktree(folder, "kept", "a symlink")
             continue
         if not folder.is_dir():
             continue
         if holds(folder, busy):
-            found.append(Worktree(folder, "kept", "a process works inside it"))
+            yield Worktree(folder, "kept", "a process works inside it")
             continue
         if holds(folder, listed_paths):
-            found.append(Worktree(folder, "kept", "a worktree sits inside it"))
+            yield Worktree(folder, "kept", "a worktree sits inside it")
             continue
         try:
             checkouts, newest = survey(folder)
             work = nested_work(folder, checkouts) if folder not in checkouts else None
         except OSError as error:
-            found.append(Worktree(folder, "kept", f"could not read it: {error!r}"))
+            yield Worktree(folder, "kept", f"could not read it: {error!r}")
             continue
         idle = now - newest
         stale = "abandoned" if idle >= stale_days * 86400 else "kept"
         if folder in checkouts:
             if owner(folder, common) == "this repository":
-                found.append(Worktree(folder, stale, "a worktree of this repository that git no longer lists, such as a moved one"))
+                yield Worktree(folder, stale, "a worktree of this repository that git no longer lists, such as a moved one")
             else:
-                found.append(Worktree(folder, "kept", "another repository's checkout"))
+                yield Worktree(folder, "kept", "another repository's checkout")
         elif work:
-            found.append(Worktree(folder, stale, work))
+            yield Worktree(folder, stale, work)
         elif idle >= idle_hours * 3600:
-            found.append(Worktree(folder, "remnant", "no longer a git worktree"))
+            yield Worktree(folder, "remnant", "no longer a git worktree")
         else:
-            found.append(Worktree(folder, "kept", f"remnant idle {idle / 3600:.1f}h"))
-    return found
+            yield Worktree(folder, "kept", f"remnant idle {idle / 3600:.1f}h")
 
 
 def data(**fields: object) -> dict[str, str]:
@@ -358,12 +387,12 @@ def remove(repo: Path, entry: Worktree, branches: RemoteBranches, logger: loggin
         logger.info("worktree-remnant-deleted", extra=data(path=entry.path))
         return True
     state, why, head = branches.landing(entry.path)
-    nested = checkout_in(entry.path)
-    if state != "landed" or nested:
-        logger.warning("worktree-kept", extra=data(path=entry.path, reason=why if state != "landed" else nested))
+    work = why if state != "landed" else uncommitted(entry.path) or checkout_in(entry.path)
+    if work:
+        logger.warning("worktree-kept", extra=data(path=entry.path, reason=work))
         return True
     ignored = ignored_paths(entry.path)
-    result = quiet_run(["git", "-C", str(repo), "worktree", "remove", str(entry.path)])
+    result = quiet_run(["git", "-c", "status.showUntrackedFiles=all", "-C", str(repo), "worktree", "remove", str(entry.path)])
     if result.returncode and entry.path in {listed.path for listed in registered(repo)}:
         logger.error("worktree-remove-refused", extra=data(
             path=entry.path, exit=result.returncode, stderr=result.stderr.strip()))
@@ -383,19 +412,22 @@ def remove(repo: Path, entry: Worktree, branches: RemoteBranches, logger: loggin
 
 def prune(
     repo: Path, apply: bool, idle_hours: float, stale_days: float, logger: logging.Logger,
-    busy: Callable[[], set[Path]], now: Callable[[], float], budget: float = REMOVAL_BUDGET_SECONDS,
+    busy: Callable[[], set[Path]], now: Callable[[], float], budget: float = RUN_BUDGET_SECONDS,
+    clock: Callable[[], float] = time.monotonic,
 ) -> tuple[list[Worktree], int]:
     """Every worktree's verdict, and how many removals failed."""
     started = time.monotonic()
-    branches = RemoteBranches(repo, logger)
-    entries = inventory(repo, now(), idle_hours, stale_days, busy(), branches)
+    deadline = clock() + budget
+    branches = RemoteBranches(repo, logger, deadline, clock)
+    entries: list[Worktree] = []
     failed = deferred = 0
-    for entry in entries:
+    for entry in inventory(repo, now(), idle_hours, stale_days, busy(), branches, deadline, clock):
+        entries.append(entry)
+        if entry.verdict == "deferred" or (entry.verdict in REMOVABLE and apply and clock() >= deadline):
+            deferred += 1
+            logger.info("worktree-deferred", extra=data(path=entry.path, reason="time budget spent", budget=budget))
+            continue
         if entry.verdict in REMOVABLE and apply:
-            if time.monotonic() - started >= budget:
-                deferred += 1
-                logger.info("worktree-deferred", extra=data(path=entry.path, reason="removal budget spent", budget=budget))
-                continue
             try:
                 failed += not remove(repo, entry, branches, logger)
             except (OSError, subprocess.SubprocessError, GitError) as error:
@@ -441,7 +473,7 @@ def open_log(log_dir: Path) -> tuple[logging.Logger, Path]:
 def run(
     repo: Path, apply: bool, idle_hours: float, stale_days: float, log_dir: Path,
     busy: Callable[[], set[Path]] | None = None, now: Callable[[], float] = time.time,
-    budget: float = REMOVAL_BUDGET_SECONDS,
+    budget: float = RUN_BUDGET_SECONDS, clock: Callable[[], float] = time.monotonic,
 ) -> tuple[int, Path]:
     """The exit status and the run's audit log."""
     logger, log_path = open_log(log_dir)
@@ -450,7 +482,7 @@ def run(
             if not mine:
                 logger.info("prune-skipped", extra=data(reason="another prune holds the lock"))
                 return 0, log_path
-            _, failed = prune(repo, apply, idle_hours, stale_days, logger, busy or busy_folders, now, budget)
+            _, failed = prune(repo, apply, idle_hours, stale_days, logger, busy or busy_folders, now, budget, clock)
     except Exception as error:
         logger.error("prune-failed", extra=data(error=repr(error), traceback=traceback.format_exc()))
         return 1, log_path
@@ -498,10 +530,12 @@ def selftest() -> int:
             sh(repo, "worktree", "add", "-q", *(extra or ("--detach",)), str(tree), "main")
 
         for name in ("landed", "fresh", "dirty", "unlanded", "busy", "locked", "outer", "moving", "broken", "stale", "offline",
-                     "behind", "assumed", "skipped", "holder", "built", "tagged", "linked"):
+                     "behind", "assumed", "skipped", "holder", "built", "tagged", "linked", "race-dirty", "race-unlanded",
+                     "race-locked", "race-hidden"):
             add(agents / name)
         add(agents / "branched", "-b", "worktree-branched")
         add(agents / "pushed", "-b", "worktree-pushed")
+        add(agents / "race-branch", "-b", "worktree-race")
         add(base / "outside")
         add(repo / "tmp" / "worktrees" / "via-link")
         add(agents / "outer" / "build" / "inner")
@@ -558,6 +592,8 @@ def selftest() -> int:
         sh(repo, "worktree", "lock", str(agents / "locked"))
         (agents / "moving").rename(agents / "moved")
         sh(repo, "worktree", "prune")
+        (agents / "busy-remnant").mkdir()
+        (agents / "busy-remnant" / "left.txt").write_text("a process still works here")
         (agents / "remnant").mkdir()
         (agents / "remnant" / "left.txt").write_text("left behind")
         (agents / "sealed-remnant" / "sealed").mkdir(parents=True)
@@ -580,7 +616,7 @@ def selftest() -> int:
         logs = base / "logs"
 
         def busy() -> set[Path]:
-            return {agents / "busy" / "sub"}
+            return {agents / "busy" / "sub", agents / "busy-remnant"}
 
         dry, _ = prune(repo, False, 24, 7, open_log(logs)[0], busy, time.time)
         verdicts = {entry.path.name: entry.verdict for entry in dry}
@@ -590,6 +626,7 @@ def selftest() -> int:
             "moved": "abandoned", "broken": "remove", "stale": "abandoned", "offline": "kept", "behind": "kept", "pushed": "abandoned",
             "assumed": "abandoned", "skipped": "abandoned", "holder": "abandoned", "built": "remove",
             "built-remnant": "remnant", "stash-remnant": "abandoned", "edit-remnant": "abandoned", "tagged": "abandoned", "linked": "abandoned",
+            "race-dirty": "remove", "race-unlanded": "remove", "race-locked": "remove", "race-hidden": "remove", "race-branch": "remove", "busy-remnant": "kept",
             "remnant": "remnant", "sealed-remnant": "remnant", "new-remnant": "kept", "link": "kept",
             "tmp-remnant": "remnant", "outside": "kept", "via-link": "remove", "foreign": "kept", "batch": "abandoned",
         }
@@ -598,9 +635,49 @@ def selftest() -> int:
         if not (agents / "landed").exists():
             failures.append("a dry run removed a worktree")
 
+        chosen = {entry.path.name: entry for entry in dry}
+        race_logger, race_log = open_log(logs)
+        (agents / "race-dirty" / "late.txt").write_text("written after the worktree was chosen")
+        kept = remove(repo, chosen["race-dirty"], RemoteBranches(repo, race_logger), race_logger)
+        if not kept or not (agents / "race-dirty" / "late.txt").exists() or "1 uncommitted or untracked" not in race_log.read_text():
+            failures.append("an untracked file written after the worktree was chosen was not found by the re-check")
+        (agents / "race-hidden" / "late.txt").write_text("missed by a broken re-check")
+        recheck = globals()["uncommitted"]
+        globals()["uncommitted"] = lambda tree: ""
+        try:
+            refused = not remove(repo, chosen["race-hidden"], RemoteBranches(repo, race_logger), race_logger)
+        finally:
+            globals()["uncommitted"] = recheck
+        if not refused or not (agents / "race-hidden" / "late.txt").exists():
+            failures.append("git worktree remove deleted an untracked file that status.showUntrackedFiles=no hid")
+        sh(repo, "worktree", "lock", str(agents / "race-locked"))
+        if remove(repo, chosen["race-locked"], RemoteBranches(repo, race_logger), race_logger) \
+                or not (agents / "race-locked").exists() or " worktree-remove-refused " not in race_log.read_text():
+            failures.append("a worktree git refused to remove was deleted anyway, or not counted as a failure")
+        sh(agents / "race-unlanded", "commit", "-q", "--allow-empty", "-m", "committed after the worktree was chosen")
+        remove(repo, chosen["race-unlanded"], RemoteBranches(repo, race_logger), race_logger)
+        if not (agents / "race-unlanded").exists():
+            failures.append("a worktree whose commit stopped being landed was removed")
+
+        class Moved(RemoteBranches):
+            def landing(self, tree: Path) -> tuple[str, str, str]:
+                state, why, _ = super().landing(tree)
+                return state, why, "1" * 40
+
+        remove(repo, chosen["race-branch"], Moved(repo, race_logger), race_logger)
+        if not git(repo, "branch", "--list", "worktree-race").strip():
+            failures.append("a branch that no longer pointed at the removed commit was deleted")
+
+        late_logger, late_log = open_log(logs)
+        late = RemoteBranches(repo, late_logger, deadline=time.monotonic() - 1)
+        if late.default("gone") is not None or late.default("origin") is not None or " remote-list-failed " in late_log.read_text():
+            failures.append("a remote was listed after the time budget was spent")
+
         status, deferred = run(repo, True, 24, 7, logs, busy=busy, budget=0)
-        if status != 0 or " worktree-deferred " not in deferred.read_text() or not (agents / "landed").exists():
-            failures.append("a spent removal budget did not defer every removal")
+        spent = deferred.read_text()
+        if status != 0 or " worktree-deferred " not in spent or not (agents / "landed").exists() \
+                or " worktree-abandoned " in spent or " remote-list-failed " in spent:
+            failures.append("a spent time budget still examined, listed remotes for or removed a worktree")
 
         sealed = [agents / "broken" / "build" / "sealed", agents / "sealed-remnant" / "sealed"]
         for folder in sealed:
@@ -610,9 +687,10 @@ def selftest() -> int:
             folder.chmod(0o700)
         log = log_path.read_text()
         left = sorted(p.name for p in agents.iterdir())
-        if left != ["assumed", "behind", "broken", "busy", "dirty", "edit-remnant", "fresh", "holder", "link", "linked", "locked", "moved", "new-remnant",
-                    "offline", "outer", "pushed", "sealed-remnant", "skipped", "stale", "stash-remnant", "tagged",
-                    "unlanded"]:
+        if left != ["assumed", "behind", "broken", "busy", "busy-remnant", "dirty", "edit-remnant", "fresh", "holder", "link",
+                    "linked", "locked", "moved", "new-remnant",
+                    "offline", "outer", "pushed", "race-dirty", "race-hidden", "race-locked", "race-unlanded", "sealed-remnant", "skipped", "stale", "stash-remnant",
+                    "tagged", "unlanded"]:
             failures.append(f"after pruning, left {left}")
         if sorted(p.name for p in shared.iterdir()) != ["batch", "foreign"]:
             failures.append(f"in the symlinked tmp/worktrees, left {sorted(p.name for p in shared.iterdir())}")
@@ -643,6 +721,34 @@ def selftest() -> int:
             status, skipped = run(repo, True, 24, 7, logs, busy=set)
         if status != 0 or " prune-skipped " not in skipped.read_text() or log_path.read_text() != log:
             failures.append("a prune ran, or overwrote another's log, while the lock was held")
+
+        backlog_repo = base / "backlog"
+        sh(base, "init", "-q", "--bare", "-b", "main", str(base / "backlog.git"))
+        sh(base, "clone", "-q", str(base / "backlog.git"), str(backlog_repo))
+        (backlog_repo / ".gitignore").write_text("tmp/\n")
+        sh(backlog_repo, "add", ".")
+        sh(backlog_repo, "commit", "-q", "-m", "a")
+        sh(backlog_repo, "push", "-q", "origin", "HEAD:main")
+        backlog = backlog_repo / ".claude" / "worktrees"
+        for number in range(3):
+            sh(backlog_repo, "worktree", "add", "-q", "--detach", str(backlog / f"w{number}"), "main")
+        for root, dirs, files in os.walk(backlog_repo):
+            for name in [*dirs, *files]:
+                os.utime(Path(root) / name, (long_ago, long_ago), follow_symlinks=False)
+
+        def stepping() -> Callable[[], float]:
+            ticks = iter(range(1, 1000))
+            return lambda: next(ticks) * 0.25
+
+        progress = []
+        for _ in range(4):
+            before = len(list(backlog.iterdir()))
+            if not before:
+                break
+            run(backlog_repo, True, 24, 7, logs, busy=set, budget=1.0, clock=stepping())
+            progress.append(before - len(list(backlog.iterdir())))
+        if any(backlog.iterdir()) or 0 in progress:
+            failures.append(f"runs that outlast their budget made no progress: removed {progress} per run")
 
         (base / "not-a-repo").mkdir()
         status, crashed = run(base / "not-a-repo", True, 24, 7, logs, busy=set)
