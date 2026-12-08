@@ -1,7 +1,7 @@
 ---
 name: evidence-reviewer
 description: Read-only reviewer for App Store Connect API, credential, audit, confirmation, and documentation changes. Use after sensitive changes or when assessing whether an endpoint claim is properly evidenced.
-tools: Read, Glob, Grep, Bash
+tools: Read, Glob, Grep, Bash, Skill
 model: sonnet
 permissionMode: default
 maxTurns: 40

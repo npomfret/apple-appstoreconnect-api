@@ -237,7 +237,7 @@
     },
     ".codex/agents/evidence-reviewer.toml": {
       "source": ".claude/agents/evidence-reviewer.md",
-      "sha256": "072088fe138036ae34f6605e77c3b08f776f41d0c7881ca116f0b562f60364e6",
+      "sha256": "c8adcfc75c30635812871f3c50f8bcfc793efd4883fb698d887204d828d91326",
       "link": false,
       "executable": false
     },
@@ -249,7 +249,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "b3826157f3af6c7e0120176847329469320348555d4ea65593e759be67f51fe7",
+      "sha256": "02698332b1b52285606367fde84b09d5199cd8095e33bcb56f47db3f04dd1302",
       "link": false,
       "executable": false
     },
