@@ -9,6 +9,8 @@ Substantial work must have an accompanying, updated task file. An appropriate co
 
 Keep optional work out of the current task and its acceptance criteria. Do not invent low-value work: just-in-case tasks, pedantic nits and fixes for problems that may never happen do not create tasks. Surface follow-up work well worth doing, such as verified important incidental bugs, missing meaningful tests and security flaws, prominently, and create a separate task file for it only when the user agrees. Required callers, tests and migrations remain in scope.
 
+An explicit standing instruction to plan repairs is already authorisation: do not ask again. In particular, encountered required-data contract violations follow the standing required-data policy: record an evidence-backed repair plan when the repair is independent of the current implementation. This does not authorise unrelated implementation work or speculative tasks.
+
 - A task file records intent and evidence, not a decided design. Whoever implements it re-checks its claims about existing code, and treats any claim that justifies new code as a hypothesis to verify, before relying on them. Support such a claim with the checked source and callers.
 - Place `<slug>.md` in the nearest relevant `tasks/` folder, usually at the project root. More complex projects may also have `tasks/` folders in relevant subdirectories, such as `client/tasks/` and `server/tasks/`. Keep existing useful naming/grouping conventions; other documentation belongs in `docs/`.
 - Start with the issue and why it matters. Add approaches, decisions, a plan, observable success criteria, evidence and remaining work as they become useful. Avoid empty headings and chronological diaries; revise the current account in place.

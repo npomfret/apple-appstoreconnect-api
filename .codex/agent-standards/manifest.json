@@ -9,7 +9,7 @@
     },
     ".codex/agent-standards/plugins/auditing/.claude-plugin/plugin.json": {
       "source": "plugin:auditing@npomfret/.claude-plugin/plugin.json",
-      "sha256": "ae53fe52f1d440098ae8cf5569140efeaf0fd75522d429bffe5540680e5d0684",
+      "sha256": "f0acc5507eaeaa2b2e9bec5a0896bce4f082e300c6bdc08ac845ff0e0e3af24a",
       "link": false,
       "executable": false
     },
@@ -27,7 +27,7 @@
     },
     ".codex/agent-standards/plugins/auditing/skills/auditing/SKILL.md": {
       "source": "plugin:auditing@npomfret/skills/auditing/SKILL.md",
-      "sha256": "f7d1ec2d44c6937690e065bfac9d1edbc4f61153f4c6c0502f32ca501cc2a06d",
+      "sha256": "fa2715de4b3cbca59e68e694c697a6b1594631fb7dfe2b9ec4b3c3bd81694812",
       "link": false,
       "executable": false
     },
@@ -39,13 +39,13 @@
     },
     ".codex/agent-standards/plugins/coding/.claude-plugin/plugin.json": {
       "source": "plugin:coding@npomfret/.claude-plugin/plugin.json",
-      "sha256": "2b10816eb4ae346ab39fbff4e39dc23ca61cc77611cc2882652a81d4779136ed",
+      "sha256": "c82c9984d2544b57ed997d26dad080edbd7505a9fc99bb4603554612f213636a",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/coding/skills/application-design/SKILL.md": {
       "source": "plugin:coding@npomfret/skills/application-design/SKILL.md",
-      "sha256": "bdfd6fe90127938d4e050c308ce13bdfe99fe824239f1d1a2bf49f232fa0f911",
+      "sha256": "a5603919c408cf4ff0bb04821b50e7871e4636a921383ef0cc6a35340698d0a3",
       "link": false,
       "executable": false
     },
@@ -123,13 +123,13 @@
     },
     ".codex/agent-standards/plugins/task-files/.claude-plugin/plugin.json": {
       "source": "plugin:task-files@npomfret/.claude-plugin/plugin.json",
-      "sha256": "1545e481103b51ef36050b4ed98e00f93540cc313b89f9a481e90e9fe300f6ba",
+      "sha256": "7791663ca325d5c6574fac6b104d1c15867720fcfbd7d4bdc4f2fbbf725fca3c",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/task-files/skills/task-files/SKILL.md": {
       "source": "plugin:task-files@npomfret/skills/task-files/SKILL.md",
-      "sha256": "63c1f5a5f27cbe8156b72546210b1ff74c5b2b49a866c40f3cb12a2dd470a5d4",
+      "sha256": "15c641296ec34290b173a6fc1056985908d23a0da976efe0dc47461954446a95",
       "link": false,
       "executable": false
     },
@@ -165,7 +165,7 @@
     },
     ".codex/agent-standards/plugins/workflow/.claude-plugin/plugin.json": {
       "source": "plugin:workflow@npomfret/.claude-plugin/plugin.json",
-      "sha256": "f1d4fe4d75de3605db33f1c91096e83011ca38758cbd38adedca99a4de85613c",
+      "sha256": "0772ff2874f30563f3fbc61d24f64d4926fd8893d4d7e61ae16fe44306835085",
       "link": false,
       "executable": false
     },
@@ -201,7 +201,7 @@
     },
     ".codex/agent-standards/plugins/workflow/skills/review-changes/SKILL.md": {
       "source": "plugin:workflow@npomfret/skills/review-changes/SKILL.md",
-      "sha256": "60f6ae042b796ffb4e583f8d5828d8a59ae4975ba7619ce2f69f10693a534ae9",
+      "sha256": "0584ff6512c25735b078e3f84a38f9586cb79778bed99fa78f77d73ae7f660e3",
       "link": false,
       "executable": false
     },
@@ -231,7 +231,7 @@
     },
     ".codex/agents/change-reviewer.toml": {
       "source": "plugin:workflow@npomfret/agents/change-reviewer.md",
-      "sha256": "d4e7dadc0aed68f8fb353f9f735c54a2389b00951ef07f8cc000b83c2c1e8730",
+      "sha256": "e1a70b6d26236a90d5a31eba00d884aad5f2644c88e93783d6d511272e825c7d",
       "link": false,
       "executable": false
     },
@@ -243,13 +243,13 @@
     },
     ".codex/agents/failure-investigator.toml": {
       "source": ".claude/agents/failure-investigator.md",
-      "sha256": "3cdc7ee80ca6eff0669fdd0a1fb380c1839897d09d4f4a5a09db3115f8a5dae4",
+      "sha256": "4cdcd49a93c374578d30620230da34eea6dfd59bade3d42771c7fb0c74fefcb1",
       "link": false,
       "executable": false
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "02698332b1b52285606367fde84b09d5199cd8095e33bcb56f47db3f04dd1302",
+      "sha256": "3aa763656fe04a8ba25133c22b452ec1e41e7d0e3cd6a8cadea8d01c54c36b6f",
       "link": false,
       "executable": false
     },

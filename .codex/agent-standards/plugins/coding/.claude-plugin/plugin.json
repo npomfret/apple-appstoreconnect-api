@@ -1,7 +1,7 @@
 {
   "name": "coding",
   "description": "Structure and behaviour of application code: dependency injection and immutability, stateful and asynchronous workflows, and failure investigation",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "author": {
     "name": "npomfret"
   }
