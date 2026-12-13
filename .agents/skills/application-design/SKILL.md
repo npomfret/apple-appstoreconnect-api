@@ -7,88 +7,42 @@ description: Structure of application code. Use when adding or changing behaviou
 
 Use with `stateful-workflows` when behaviour changes over time, `runtime-configuration` when settings are read, and `ui-implementation` for screens.
 
-Construct dependencies at the program's entry point and pass each consumer the specific collaborators and configuration it uses. Static application state is not allowed.
-### Prefer
-
-- Required constructor parameters for classes and explicit parameters for functions. Constructed objects are ready to use; per-call data belongs in method arguments.
-- Narrow, application-owned interfaces for external capabilities such as network, storage, time, randomness and scheduling. Put unavoidable platform globals behind injected adapters.
-- Runtime-owned instances with a defined lifetime, shared by passing references. Use an injected narrow factory when construction depends on later request/session data.
-- Immutable values and fields, including owned collections and nested data. Use `const` in JavaScript/TypeScript, `let` in Swift, or the language's equivalent; an immutable reference alone does not protect its contents.
-- Minimal private mutable state with a behavioral reason, one owner and a validity/invalidation policy. Keep transitions consistent across failure, cancellation and asynchronous work; prevent stale work from overwriting newer state.
+Construct dependencies at the program's entry point and inject them. Static application state is not allowed.
 ### Encapsulate state and behaviour
 
-Keep state together with the behaviour that queries it, changes it and preserves its invariants. Keep representation and internal workflow private, especially where state is mutable. Let objects tell callers meaningful outcomes through intent-based operations and immutable observations.
-
-- Callers must not manipulate internal state or coordinate the private steps needed to maintain an object's validity. Avoid general getters and setters that merely expose representation.
-- Rarely expose internal fields on behaviour-owning objects, even when the fields are immutable. Prefer operations that answer meaningful questions or perform domain actions. Replacing a field with an equivalent getter does not improve encapsulation. Immutable value objects and boundary data-transfer objects may expose data where that is their purpose.
-- Do not expose mutable collections, nested objects or intermediate state through aliases. Do not expose internals solely for tests.
-- Review abstractions by asking what callers no longer need to know. Moving code into a helper or forwarding interface does not establish ownership of behaviour or invariants.
-- Helpers are often a sign that an object lacks behaviour it should own. Inspect the state and invariants involved and move behaviour to its cohesive owner where appropriate.
-- More than four instance fields is a design smell that triggers a responsibility review. Ask whether the class combines distinct concepts and whether state and behaviour should be separated into two cohesive encapsulations. Use this as a diagnostic heuristic and split according to real responsibilities.
-- There is no upper limit on the number of behaviour methods a class may have. Many cohesive operations can belong to one abstraction. Review complexity through the amount of owned state and the relationships and invariants it must maintain.
+- Give state and its invariants one cohesive owner. Expose intent-based operations and immutable observations. Keep workflow steps, mutable collections and intermediate state private.
+- Prefer meaningful queries over fields or generic accessors. Immutable values and boundary records may expose data directly.
+- Judge helpers and abstractions by what callers no longer need to know. Move behaviour to its natural owner and split unrelated responsibilities.
+- Check shared packages, relevant workspaces and callers before adding a mechanism. Extend existing implementations. A duplicate needs prior agreement with evidence.
 ### Immutability by default
 
-Immutability is mandatory by default. Initialise fields during construction and use the language's readonly, final, let or equivalent mechanism to prevent reassignment. Injected collaborator references and supplied configuration must remain immutable for the consumer's lifetime.
+Immutability is mandatory by default. Initialise readonly fields during construction. Keep injected references and configuration fixed throughout the consumer's lifetime.
 
-- Prefer immutable domain values and return a new value when data changes. Owned collections and nested data must also be protected from mutation through constructor inputs, aliases and returned references. Use immutable representations, defensive copies or appropriately owned read-only views. A read-only view alone cannot prevent mutation by another holder of its underlying data.
-- Every mutable field requires a concrete behavioural reason, one explicit owner, a defined lifetime and valid transitions. Keep mutable state minimal and private. Derive values where possible instead of storing redundant state that can drift.
-- Keep related state changes consistent across failure, cancellation and partial completion. Control concurrent access and preserve invariants across asynchronous suspension points. Prevent stale work from overwriting newer state.
-- Tests construct independent instances and exercise meaningful transitions through public behaviour. Do not expose mutable internals or add general setters to make tests convenient.
+- Protect nested values and collections from mutation through inputs, aliases and return values. Use immutable representations or defensive copies.
+- Derive values where possible. Each mutable field needs a behavioural reason, private owner, lifetime and valid transitions. Preserve consistency through failures, cancellation and concurrent work. Reject stale results.
 ### Use strong domain types at boundaries
 
-In type-safe languages, use the type system to express domain meaning and enforce valid states throughout the application. Every component has boundaries where values enter or leave its responsibility. Validate and encapsulate incoming values at those boundaries, then carry the resulting domain types through internal interfaces.
-
-- Convert user input, deserialised messages, database results and third-party data into strongly typed domain values as soon as they enter the application. These are illustrative boundaries. Apply the same rule wherever raw representations enter a component.
-- Represent meaningful domain concepts with dedicated types that own their validation and invariants. For example, text representing a person's name becomes a name value. Give domain identifiers, quantities and states their appropriate types so the compiler can prevent accidental interchange and invalid combinations.
-- Internal application operations receive and return domain types. Keep raw strings, numbers and booleans used as transport or storage representations at their owning boundaries. Primitive calculations and representation details belong inside the types and operations that own their meaning.
-- Translate domain values into transport or storage representations when crossing an outgoing boundary. At the receiving boundary, validate and reconstruct domain values before invoking application behaviour. A typed sender does not establish the validity of received data.
-- Construct valid domain objects from database results before passing them into application behaviour. Apply the same discipline to UI input and external API payloads.
-- In TypeScript use the strictest compiler settings and never use `any`: type unknown values as `unknown` and narrow them at the boundary, and do not silence the compiler with assertions or suppression comments.
-- Preserve domain types across collaborators and call chains. Do not discard their guarantees through loose shapes, unchecked casts or broad primitive parameters. Runtime validation establishes trust in external data, and the type system carries that guarantee inward.
+- Give identifiers, quantities, states and other domain concepts distinct validated types. Encode valid combinations and preserve these types across internal calls.
+- Keep raw transport and storage primitives at their boundaries. Convert to external representations on output and reconstruct domain values on input.
+- In TypeScript use the strictest compiler settings. Narrow `unknown` at runtime. Never use `any`, suppression comments or assertions to silence missing evidence.
 ### Required inputs and system boundaries
 
-Establish required preconditions instead of making consumers tolerate their absence. A missing required value is a broken contract, not an optional case. Apply this strictly when implementing, investigating and reviewing code.
-
-- Trace required values from their source through producers, construction and callers. Make the owning path establish their presence and validity before invoking dependent behaviour. Replacing a fallback with a downstream exception alone does not repair the broken guarantee.
-- Identify the system edges relevant to the change: user input, API requests and responses, files and configuration, persisted data, messages, third-party services and process/platform interfaces. These are examples, not a substitute for inspecting the actual data flow. Validate incoming data at its owning boundary before admitting it to application behaviour or performing effects that depend on it. Check the contract's required fields, types, allowed values, ranges and relationships. Do not trust a static annotation, deserialisation, an HTTP success status, or a typed sender as runtime validation.
-- Reject absent, malformed or inconsistent input immediately with a precise contract error. Fail the affected request, job or operation; fail startup when required startup data is invalid. Preserve error causes and useful redacted context under the auditing standard. Do not log and continue, silently drop invalid records, or turn failure into a successful empty result.
-- Treat `null`, `undefined`, missing fields, optionals and language equivalents as legitimate states only where the contract explicitly allows absence. Empty strings, zero, false, empty collections, sentinel identifiers and placeholders must not stand in for missing required data. Those values may be valid domain values; check their meaning rather than using truthiness as validation.
-- Defaults, default arguments, optional parameters, optional chaining, null coalescing and fallback lookups must implement explicit contract semantics. Do not introduce or retain them to conceal a missing requirement. Do not use casts, non-null assertions, forced unwraps or suppression comments as proof that a value exists or is valid. Establish runtime validity at the edge and carry the guarantee through required, precise internal types and ready-to-use objects.
-- Normalisation, partial acceptance, recovery and alternative providers require defined contract behaviour. Do not silently coerce invalid input or invent a recovery policy. Represent genuinely optional data explicitly and define what absence means to the operation.
-- When existing code violates these rules, inspect the producer and callers and plan the repair. Fix violations required by the current work, including the affected callers and meaningful boundary tests. For independent violations, create or update a task with the checked source, broken guarantee, owning edge, proposed producer/caller changes and verification needed. The user's standing instruction authorises these repair plans without another approval; do not broaden the current implementation into unrelated cleanup.
-- Verify that invalid boundary input is rejected before dependent effects, valid input establishes the internal guarantee, and legitimately optional cases follow their defined semantics. Review each missing-value branch and default against that contract; reject concealed contract violations even when existing tests pass.
+- Trace incoming data through producers and callers. Validate at each owning edge, including UI, files, configuration, persistence, messages and API responses. Check required fields, types, ranges, allowed values and relationships before dependent effects. Typed senders, deserialisation and success statuses provide no runtime guarantee.
+- Reject missing, malformed or inconsistent data with a precise contract error. Fail the affected operation, including startup for invalid startup data. Preserve causes and redacted context. Never silently skip records or fabricate success.
+- Establish guarantees at source and carry them through required internal types and ready-to-use objects. A downstream throw alone leaves the producer broken.
+- Permit absence, defaults, optional operations, coercion, partial acceptance and recovery only with explicit contract semantics. Distinguish valid zero, false and empty values from absence. Never substitute placeholders, sentinels or unchecked casts for required data.
+- Fix relevant violations with their callers and boundary tests. For independent violations, record a repair task without further approval. Cite checked source, broken guarantee, owning edge, producer and caller changes and verification. Keep unrelated implementation separate.
+- Verify rejection before effects, valid internal guarantees and defined optional cases. Reject concealed violations even when tests pass.
 ### Separate construction from behaviour
 
-Separating construction from behaviour is mandatory. The composition root assembles the application near its entry point. It reads and validates configuration, selects implementations, constructs collaborators and owns their lifetimes. Behaviour code receives ready-to-use collaborators and performs application work through their interfaces.
-
-- Use constructor injection for objects and explicit parameters for functions. Required collaborators must be supplied when the consumer is constructed. Keep per-call data in method arguments.
-- Keep configuration loading, provider selection and dependency wiring in the construction layer. Use builders or factories where they clarify that construction.
-- When construction requires data available later, inject a narrow factory assembled by the construction layer. Behaviour code supplies the per-call data to that factory. The factory owns construction and returns a ready-to-use object.
-- Apply this separation at each relevant boundary. A constructed object can receive an injected factory for a later scope while keeping its own behaviour independent of construction details.
-- Keep behaviour directly constructible in unit tests with in-memory collaborators. Tests must be able to exercise it without starting the application, loading production configuration or contacting external systems.
-- Do not construct external dependencies inside behaviour code, resolve them through a service locator or pass a general dependency container inward. Creating ordinary local values and domain objects remains valid.
+- The composition root validates supplied files, selects implementations, constructs collaborators and owns their lifetimes. Pass only needed settings and collaborators through required constructor or function arguments.
+- Pass request data to methods. Where construction depends on later data, inject a narrow factory that returns a ready instance.
+- Keep external capabilities, including platform globals, behind narrow application-owned interfaces. Adapters own provider details, policy and invariants.
+- Exclude singletons, global services or configuration, service locators, general containers, default dependencies, property injection and import-time configuration. Report missing construction boundaries. Ordinary local values, deterministic value construction, stateless functions and immutable constants are fine.
 ### Design for fast, reliable unit tests
 
-Abstract external capabilities as soon as they are introduced. Assume each dependency will need replacing soon and make that replacement local to its adapter and construction. Identify capabilities that introduce latency, shared state or failures outside the code's control, including capabilities built into the language or platform. The examples below are illustrative and apply only where the project uses the capability.
-
-- Define a narrow, project-owned interface exposing only the operations the application needs. Keep provider clients, types, configuration and quirks inside the adapter and composition root.
-- Make the abstraction own the policy and invariants required by the application. Keep implementation access private so consumers cannot bypass those guarantees.
-- Dependency injection is mandatory for external capabilities. Inject the constructed collaborator through its project-owned interface into behaviour code. Consumers must not receive connection parameters or other construction configuration to create that dependency themselves. Construct it at the composition root and pass it inward. Production wiring supplies the real adapter, and unit tests supply an in-memory fake, stub or mock through the same interface.
-- Make relevant behaviour controllable through that interface so tests can exercise outcomes immediately and reliably. Substitutes preserve the contract, including ordering, cancellation and failure semantics where applicable.
-- Give each test independent substitute state. Keep ordinary behavioural coverage in memory and verify real external mappings with integration tests.
-- Judge the boundary by what consumers no longer need to know and how much behaviour can be tested quickly and reliably in memory. Replacing a provider should primarily change its adapter, wiring and configuration.
-
-For example, a time-dependent operation can receive a clock or scheduler whose test substitute advances simulated time or triggers callbacks immediately. A database adapter can expose a few application operations from a much larger driver API and enforce transactions where the application requires them. These illustrate controllability, a reduced interface and encapsulated policy.
-### Avoid
-
-- Singletons, module/static service instances or configuration, global accessors, service locators and global configure/reset lifecycles.
-- Hidden construction through default dependencies or property injection, and passing a general dependency container inward.
-- Reading configuration in behavior code or at module import time. The entry point reads and validates its explicitly supplied configuration files once into typed immutable configuration, then passes only the needed settings inward.
-- Copying an existing global-state pattern into new code. Removing existing state is separate work unless requested or necessary for the task.
-- A second implementation of a job an existing helper, wrapper, driver or module already does. Search every workspace by behaviour and by name, list its callers, and extend it; a parallel one needs the user's prior agreement with the reason recorded, and a claim that the existing one cannot be used must cite the checked source and callers.
-
-Immutable constants, stateless functions and deterministic value construction are allowed; service instances and runtime configuration are not constants. If a change would require new static application state, explain the missing construction boundary instead of adding a stopgap.
-
-Tests construct units with in-memory configuration and fakes. Independent instances must coexist without interference. Exercise meaningful state transitions through behavior; do not supply dependencies by patching modules, changing the environment or resetting globals.
+- Make behaviour directly constructible without startup, production configuration or real external systems. Independent instances must coexist.
+- Supply isolated in-memory substitutes through production interfaces. Preserve ordering, failure and cancellation semantics. Control time through injected clocks and schedulers.
+- Test public behaviour without exposing internals, patching modules, changing the environment or resetting globals. Verify adapter mappings with integration tests.
 
 *Generated from `npomfret/agent-standards`. Edit the standard there, not this copy.*
