@@ -1,6 +1,6 @@
 ---
 name: auditing
-description: Logging and error handling. Use when adding or changing log calls, levels, event labels, loggers, catch blocks, rethrow or error wrapping, stack traces, causes, error serialisation, source maps or log redaction, including while fixing a bug that touches an error path. Not for working out why something fails, which is investigate-failure.
+description: Logging, error handling and input contracts. Use when validating boundary data or changing logs, failures, stacks, causes, source maps or redaction. Not for investigating an unknown failure.
 ---
 
 Use structured logs to explain actions, outcomes and state changes.
@@ -23,7 +23,14 @@ Never lose an error's original stack trace. Audit unexpected failures once at th
 - Every error-level record includes the stack and cause chain. Recoverable failures may use warnings with full diagnostics. Only expected control flow such as routine validation rejection may omit the stack below error level.
 - Preserve diagnostics through asynchronous calls, processes, browser logs and CI artifacts. Retain source maps or native debug symbols for transformed code.
 
-When handling input failures, enforce the operating contract before effects. For application boundaries load `application-design` and trace the producer and callers.
+### Required inputs and system boundaries
+
+- Trace incoming data through producers and callers. Validate at each owning edge, including UI, files, configuration, persistence, messages and API responses. Check required fields, types, ranges, allowed values and relationships before dependent effects. Typed senders, deserialisation and success statuses provide no runtime guarantee.
+- Reject missing, malformed or inconsistent data with a precise contract error. Fail the affected operation, including startup for invalid startup data. Preserve causes and redacted context. Never silently skip records or fabricate success.
+- Establish guarantees at source and carry them through required internal types and ready-to-use objects. A downstream throw alone leaves the producer broken.
+- Permit absence, defaults, optional operations, coercion, partial acceptance and recovery only by contract. Check `null`/`undefined`, default arguments, optional chaining (`?.`), null coalescing (`??`), non-null assertions and forced unwraps against that contract. Distinguish valid zero, false and empty values from absence. Never substitute placeholders, sentinels or unchecked casts for required data.
+- Fix relevant violations with their callers and boundary tests. For independent violations, record a repair task without further approval. Cite checked source, broken guarantee, owning edge, producer and caller changes and verification. Keep unrelated implementation separate.
+- Verify rejection before effects, valid internal guarantees and defined optional cases. Reject concealed violations even when tests pass.
 
 ### Application and browser evidence
 

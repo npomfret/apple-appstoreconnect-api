@@ -11,7 +11,7 @@ Have significant work independently reviewed before commit. This covers behaviou
 
 - Implementers spawn a project reviewer or `change-reviewer` (Codex `spawn_agent`, Claude Agent tool). Use `database-change-reviewer` for schema, SQL or migrations and `ui-change-reviewer` for screens, components or copy.
 - Supply the diff, files or revision range, success criteria, relevant patterns, reuse evidence and reasons for departures. Flag unverified assumptions.
-- Reviewers independently check scope coverage, comparable code and tests, and any duplicated or bypassed mechanisms. Search relevant workspaces and shared packages by purpose and name, inspect callers and widen uncertain searches. Require prior agreement for duplication. Shared standards override conflicting precedent.
+- Reviewers independently check scope coverage, comparable code and tests, and any duplicated or bypassed mechanisms. Search relevant workspaces and shared packages by purpose and name, inspect callers and widen uncertain searches. Report searches, relevant callers and pattern comparisons. Require prior agreement for duplication. Shared standards override conflicting precedent.
 - Trace required inputs from validation through producers and callers. Reject effects before validation, undocumented defaults or absence, unchecked casts and concealed failures even when tests pass. Require repairs in scope and concrete plans for independent violations.
 - Report substantive findings with evidence. Skip cosmetic preferences. Tests and review are both required.
 - Resolve each finding or explain why it is incorrect before committing. Report the verdict and resolution.

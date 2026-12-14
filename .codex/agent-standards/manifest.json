@@ -9,7 +9,7 @@
     },
     ".codex/agent-standards/plugins/auditing/.claude-plugin/plugin.json": {
       "source": "plugin:auditing@npomfret/.claude-plugin/plugin.json",
-      "sha256": "33c3edf8e07edef713c03307dd5fcff5c2299aad645dd329f1ee4335b219f5a6",
+      "sha256": "63cd154da162bd71717ee425f38b2bffa3b96a5c6afe48d8de47d18310f4d085",
       "link": false,
       "executable": false
     },
@@ -27,7 +27,7 @@
     },
     ".codex/agent-standards/plugins/auditing/skills/auditing/SKILL.md": {
       "source": "plugin:auditing@npomfret/skills/auditing/SKILL.md",
-      "sha256": "52a8f763a1500b653c4084bc26f0fdd7890b85426ea89b9c794defe60eaeef2a",
+      "sha256": "5e5dd25ecb52d9b0849f2279f07d33689836fea7ea63e843e8361f045554292c",
       "link": false,
       "executable": false
     },
@@ -39,13 +39,13 @@
     },
     ".codex/agent-standards/plugins/coding/.claude-plugin/plugin.json": {
       "source": "plugin:coding@npomfret/.claude-plugin/plugin.json",
-      "sha256": "84131b92043d17c0ae330695c83267df34c40c71a4a2e2706fe99cb985d06d98",
+      "sha256": "f48bd7b9b04561bc124072a3c64734c4657402ada181d18c35f78732c31663b8",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/coding/skills/application-design/SKILL.md": {
       "source": "plugin:coding@npomfret/skills/application-design/SKILL.md",
-      "sha256": "2d89f637541afe50fd14c62883d282b7803e9f3fd77cfd966cbb9bf6166971db",
+      "sha256": "b7dce6f4df4957b52dbd13bcec0cae3fc88381063db64ded7834c8deccc2bab6",
       "link": false,
       "executable": false
     },
@@ -165,7 +165,7 @@
     },
     ".codex/agent-standards/plugins/workflow/.claude-plugin/plugin.json": {
       "source": "plugin:workflow@npomfret/.claude-plugin/plugin.json",
-      "sha256": "7424beab7c55bdc646e9a8a26c140d6b829915b6464976254dc29f9eba99fe4a",
+      "sha256": "51cb093eabbd91b56d80f89cdf530682ff22435ed5b05a55985280ab5b090d89",
       "link": false,
       "executable": false
     },
@@ -201,7 +201,7 @@
     },
     ".codex/agent-standards/plugins/workflow/skills/review-changes/SKILL.md": {
       "source": "plugin:workflow@npomfret/skills/review-changes/SKILL.md",
-      "sha256": "a53621340bf6c0a9694d837cba8c2472ecf7397e84c23aad549d91f4d76b6faf",
+      "sha256": "fc69e7b1512fd9888de6f09c847e2de0af7298ea0f66b7dd5a4da242ab5f4263",
       "link": false,
       "executable": false
     },
@@ -231,7 +231,7 @@
     },
     ".codex/agents/change-reviewer.toml": {
       "source": "plugin:workflow@npomfret/agents/change-reviewer.md",
-      "sha256": "23977d81e4de99ebbd38bb10d48386c8ee3e4c923795aa5e83881800dfd6c768",
+      "sha256": "aa778ce1a5236d68f3c10361012299d91950b7e7b0c21aaf9e4712a7becede85",
       "link": false,
       "executable": false
     },
@@ -243,13 +243,13 @@
     },
     ".codex/agents/failure-investigator.toml": {
       "source": ".claude/agents/failure-investigator.md",
-      "sha256": "0bead6575643b7555a74b398a1664aa722a08214f6e9bf765bdd36af6f20cdc9",
+      "sha256": "b169901f733795d010d0bd139b6a97019df5c25ffe2892f0374a72fc09a3c486",
       "link": false,
       "executable": false
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "15b174315e6636dae1d495a8dd1a167a8980322f4405ac4e4f9b68ee8a24e23c",
+      "sha256": "33c006142f9c2299c231217b74cfff25bba6df1fd1f36cd4a94ceac97392b28f",
       "link": false,
       "executable": false
     },
