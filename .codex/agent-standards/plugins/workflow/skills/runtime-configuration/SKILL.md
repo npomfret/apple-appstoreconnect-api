@@ -5,6 +5,8 @@ description: How code gets settings, credentials and identity. Use when adding a
 
 # Runtime configuration
 
+Read `docs/configuration.md` before selecting a target, configuration file or validation command.
+
 ### Explicit file-based configuration
 
 Projects must coexist independently on the same machine. Application and script configuration must never depend on environment variables, dotenv files, machine-wide settings, a user's active login or an implicitly selected account or cloud project.
