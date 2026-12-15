@@ -5,6 +5,8 @@ description: Writing, changing or running automated tests. Use for adding covera
 
 # Test design
 
+Read `docs/testing.md` before choosing local checks, CI suites or reports.
+
 - Cover meaningful behaviour, boundaries, construction and transitions. Reuse the nearest tests' patterns, builders, fakes and drivers. Follow shared rules where they differ.
 - Exercise public behaviour through injected collaborators. Keep test-only branches, hooks, accessors, exports and constructors out of production.
 - Unit tests run entirely in memory, normally well under a second. Multiple real collaborators are fine. Substitute all external capabilities, including time. Advance simulated clocks and schedulers directly.
