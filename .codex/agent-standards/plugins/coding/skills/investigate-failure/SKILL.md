@@ -1,6 +1,6 @@
 ---
 name: investigate-failure
-description: Finding why something fails. Use for bugs, crashes, errors, wrong output, regressions, flaky tests or builds, "why does this happen", "it stopped working" and failures that happen only sometimes, before changing code to fix it. Also for collecting audit logs from apps, servers, devices or CI, and for writing or updating a troubleshooting guide. Not for planned feature work.
+description: Use for troubleshooting, collecting evidence or logs, and questions about which diagnostic command to run or where its output goes. Read docs/troubleshooting.md first. Covers app, server, device and CI failures, crashes, wrong results, regressions, flaky tests and writing troubleshooting guides. Not for planned feature work.
 ---
 
 # Investigate failure
@@ -9,7 +9,7 @@ For evidence collection or reproduction that can run apart from the parent task,
 
 ### Troubleshooting and audit-log collection
 
-Every project must have a maintained, discoverable troubleshooting guide, provided as a document or a clearly described skill. Use simple, factual instructions with runnable commands explaining how to obtain evidence and diagnose failures. Include observed failure patterns when useful.
+Before choosing a command or delegating, read `docs/troubleshooting.md` from the repository root. Keep that entry point current with runnable examples, known failure patterns and links to any detailed guides.
 
 - Every guide must explain how to collect audit logs. Provide maintained scripts or command targets for every applicable source, including local applications, deployed servers, clients, connected devices and CI builds. Reuse existing collection tooling where it provides the required capability.
 - Make collection parameterised. Let the caller select the relevant environment, server, client, device or build through explicit arguments. Document those arguments and where the resulting evidence is written. Server and device examples illustrate this rule and apply where the project uses them.
