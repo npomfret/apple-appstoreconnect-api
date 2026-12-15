@@ -1,7 +1,7 @@
 {
   "name": "workflow",
   "description": "Delivering and reviewing work: Git landing and worktrees, independent change review, quality gates and explicit runtime configuration",
-  "version": "1.0.30",
+  "version": "1.0.31",
   "author": {
     "name": "npomfret"
   }

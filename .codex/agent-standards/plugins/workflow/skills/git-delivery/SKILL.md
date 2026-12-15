@@ -1,9 +1,11 @@
 ---
 name: git-delivery
-description: Updating repositories and delivering work through Git. Use when asked to pull the latest changes, update Git, commit, ship, land, push, merge, finish up or wrap up, including as the last step of a larger request ("...then commit it"), when work is done and must reach the default branch, or for worktrees, stashing, rebasing, conflicts, commit messages, branch questions, stale worktrees or other agents' changes in the checkout. Not for reading history or explaining Git.
+description: Updating repositories and delivering work through Git. Use when asked to pull the latest changes, update Git, commit, ship, deploy, publish a release, land, push, merge, finish up or wrap up, including as the last step of a larger request ("...then commit it"), when work is done and must reach the default branch, or for worktrees, stashing, rebasing, conflicts, commit messages, branch questions, stale worktrees or other agents' changes in the checkout. Not for reading history or explaining Git.
 ---
 
 # Git delivery
+
+For deployments and releases, read `docs/deployment.md` before choosing commands. Check whether a push already triggers delivery. Follow the project’s verification and recovery procedure.
 
 Before committing significant work, use `review-changes` and confirm an independent reviewer returned a verdict.
 

@@ -165,7 +165,7 @@
     },
     ".codex/agent-standards/plugins/workflow/.claude-plugin/plugin.json": {
       "source": "plugin:workflow@npomfret/.claude-plugin/plugin.json",
-      "sha256": "51cb093eabbd91b56d80f89cdf530682ff22435ed5b05a55985280ab5b090d89",
+      "sha256": "9025d159d26ba1afc5fa1f9db61641d0e5b25d878ee01f0683c648e599647fa0",
       "link": false,
       "executable": false
     },
@@ -195,7 +195,7 @@
     },
     ".codex/agent-standards/plugins/workflow/skills/git-delivery/SKILL.md": {
       "source": "plugin:workflow@npomfret/skills/git-delivery/SKILL.md",
-      "sha256": "d2642d8040af3b2d27a4e654062ea1f9222dc0bb992d463ee5ea6ac42477a81c",
+      "sha256": "0ea0dffcc44f5dbbbd83075be0f2eefdd08290649552bb1e2ed101cf9b54b276",
       "link": false,
       "executable": false
     },
@@ -249,7 +249,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "6618ef78d4cd776147659d45404c30f1ac34c646d7ddfde1e5ba7c88f5fe35f0",
+      "sha256": "d244e7e44f8b36099282cad35ea280ea085f793d27e401bb4a303ee96188d325",
       "link": false,
       "executable": false
     },
