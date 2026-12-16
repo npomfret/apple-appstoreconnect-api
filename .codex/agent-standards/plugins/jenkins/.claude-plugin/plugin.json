@@ -1,7 +1,7 @@
 {
   "name": "jenkins",
   "description": "Jenkins standards and build operations for the estate Jenkins: configure Jenkinsfiles, inspect, trigger, rerun and cancel builds",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "author": {
     "name": "npomfret"
   }

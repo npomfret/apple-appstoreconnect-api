@@ -5,7 +5,12 @@ description: Inspecting and operating Jenkins builds. Use when asked whether CI 
 
 # Jenkins builds
 
-Inspect and operate builds programmatically and return evidence.
+Read `docs/testing.md` to identify the provider for the requested check
+and `docs/troubleshooting.md` for the project's evidence and access path.
+Distinguish active builds, comparisons, historical results and shipping.
+Follow the documented workflow for that operation. A wrapper or build
+definition can remain after migration.
+
 `scripts/jenkins.py` holds every query. Use it rather than assembling REST calls
 by hand: the newest build in the folder is routinely not the newest build of the
 job being asked about, and a leg's latest build may come from a different
@@ -64,9 +69,9 @@ the `Jenkinsfile`; read it before reasoning about job names.
 
 ## Triage workflow
 
-1. **Start with `status`.** If it reports that the local revision was never
-   verified, the likeliest reading is that the fix is unpushed, or polling has
-   not picked it up yet (every five minutes). Check that before diagnosing code.
+1. **Start with `status`.** If the revision was never verified, compare
+   it with the remote branch and check the job's trigger policy. Manual
+   comparison jobs may require an explicit revision.
 2. Identify the exact build and revision. Do not assume the latest build of a
    leg belongs to the latest `Verify`; `chain` shows which leg builds a
    composite started.
@@ -82,7 +87,8 @@ the `Jenkinsfile`; read it before reasoning about job names.
    build it started in is the one to read. Interleaved pass and fail on an
    unchanged revision is flakiness.
 6. Prefer the structured failure, then the archived `tmp/ci-logs/<leg>/` logs
-   through `artifacts`, then `log --grep`, before reading a whole console.
+   through `artifacts`. Use the full listed path with `--get`. The library
+   archives named zips under `tmp/ci-zips/`. Narrow the console with `log --grep`, before reading a whole console.
 7. Compare the failure with the checked-out revision and the local test command.
    Do not diagnose code that differs from the commit Jenkins actually tested.
 8. Report the build URL, job and number, revision, failed legs, exact failures,

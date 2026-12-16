@@ -75,19 +75,19 @@
     },
     ".codex/agent-standards/plugins/jenkins/.claude-plugin/plugin.json": {
       "source": "plugin:jenkins@npomfret/.claude-plugin/plugin.json",
-      "sha256": "727bc30ad35d11881aa5b788326231822e973330308f24c70ff451e9564c574a",
+      "sha256": "85b35414753d7ff83c544bb066edc276cacc1c650979834941fb43b6aca168fa",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/jenkins/skills/jenkins-builds/SKILL.md": {
       "source": "plugin:jenkins@npomfret/skills/jenkins-builds/SKILL.md",
-      "sha256": "657732111163d3a6e05fff478add6585d67e23b8b58f3cc7dcb536e2c9f11f3d",
+      "sha256": "8494755142b1fae1a2d0afd49f69c760a2d3f64fb97ab44ea63b3c2a2172e743",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/jenkins/skills/jenkins/SKILL.md": {
       "source": "plugin:jenkins@npomfret/skills/jenkins/SKILL.md",
-      "sha256": "0fef177b32ac3feff83cd42cb8f5fde84ba7ec8800077d7f53637ba35672c638",
+      "sha256": "b4d14f56f5ed224482ea019514b08de8ac4ddb8eec146e6a93aa15a0f838e2a0",
       "link": false,
       "executable": false
     },
@@ -243,13 +243,13 @@
     },
     ".codex/agents/failure-investigator.toml": {
       "source": ".claude/agents/failure-investigator.md",
-      "sha256": "e5ae46af24ee98d6f96382fca2844009d18e49a2af11bc4cdc2781fbf030ae05",
+      "sha256": "8b954b4666c181c375b3da6b704c3a20c512bfab8ea177775dec6f85422d66ad",
       "link": false,
       "executable": false
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "23ea4975301b30b4731783f3206f83c1d0b6daef857d61674f1434a23f44a2cd",
+      "sha256": "701ddac065572cf3d9215e95d8ad23b94f7258b7020db0b50cf965e67662ac2d",
       "link": false,
       "executable": false
     },

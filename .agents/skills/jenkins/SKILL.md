@@ -3,15 +3,13 @@ name: jenkins
 description: Configuring CI on Jenkins. Use for the Jenkinsfile, the shared snowmonkey pipeline library, legs, steps, locks, timeouts, JUnit reports, artifacts and zips, secrets, deploy jobs, .jenkins/cli.json, registering a project with the estate Jenkins, and "set up CI" or "add a build step". To check status, read logs, rerun or cancel builds, use jenkins-builds.
 ---
 
-CI runs on the estate Jenkins, `https://tc.snowmonkey.co.uk/jenkins/`, and every
-build follows one recipe: the repository's `Jenkinsfile` names its legs and the
-shared `snowmonkey` pipeline library decides how they run. A project does not
-invent its own shape, names, triggers or cleanup. Read a sibling project's
-`Jenkinsfile` and copy it. Good references are `~/projects/energy-stats` (Node,
-PostgreSQL integration in Docker), `~/projects/fantasy-football` (several legs,
-browser tests, locks), `~/projects/wl-bill-splitter/wl-bill-splitter_1`
-(secrets, zipped evidence, cleanup) and `~/projects/wordy-gamey` (production
-deploy).
+Read `docs/testing.md` before choosing a pipeline. Identify the checks,
+platforms and reports this project owns and which jobs verify, compare or
+ship a revision. For a central pilot use the operations registry and its
+runbook. The following workflow covers repository jobs on the estate
+Jenkins at `https://tc.snowmonkey.co.uk/jenkins/`. The project's
+`Jenkinsfile` names its legs and calls the shared `snowmonkey` library.
+Use the library's job, trigger and cleanup conventions.
 
 The operations repository `npomfret/snowmonkey-proxy-common` owns the server,
 the library and the registry. The library's header comment
@@ -44,7 +42,7 @@ scripts/jenkins.py   # the shared CLI, delivered by agent-standards; never edit 
 
 - **`.jenkins/cli.json`**: `folder` is the project's Jenkins folder, the key of
   its entry in the operations registry, which can differ from the repository
-  name (`energy-stats` builds `energy-dashboard`). Add `"branch"` when the
+  name. Add `"branch"` when the
   default branch is not `main`, and `"logDir"` (gitignored) to keep the
   consoles that `log` reads.
 - **`scripts/jenkins.py`**: agent-standards' `sync.py` writes it in every
@@ -56,12 +54,12 @@ scripts/jenkins.py   # the shared CLI, delivered by agent-standards; never edit 
 Each repository is a Jenkins folder. The library creates its jobs from the
 `Jenkinsfile`; nothing is configured by hand:
 
-- `Verify` (`verify`) is the composite and the one light per commit. It runs
-  every leg at the branch tip, polls every five minutes and runs a clean
-  nightly at 22:00 Europe/London whether or not anything changed. It exists
-  only once the project has cut over to Jenkins; until then the project's
-  previous CI server stays its CI of record, and Jenkins results are parity
-  evidence.
+- `Verify` (`verify`) runs the configured legs at the branch tip for
+  tracked jobs. The library polls every five minutes and schedules a
+  clean nightly even for unchanged revisions. Read the folder's `nightly`
+  slot in `jenkins-pilot/repositories.json` (Europe/London).
+  Verification and shipping can move independently. A manual comparison
+  alone does not establish cutover.
 - `Verify commit` (`verify-commit`) runs the same legs at one exact SHA, on
   request only.
 - One job per leg (`Unit Tests` is `unit-tests`) runs that leg alone at the
@@ -144,12 +142,7 @@ name is added there first. Never add a per-project Xcode lock.
 Every leg that runs tests names its JUnit XML in `junit`, which gives failures
 by name, per-test history and the totals `status` prints.
 
-- **Vitest and pytest** nest their output correctly and need nothing extra.
-- **`node --test`** emits bare `<testcase>` elements. Wrap them with
-  `wordy-gamey`'s `scripts/junit-wrap.mjs`, run with `;` rather than `&&` so a
-  failing run still writes its report.
-- **xcodebuild**: convert the `.xcresult` with `xcrun xcresulttool`, as
-  `super-funmax-music`'s `apple/scripts/run_tests.py` does.
+Use the shared report checks below.
 - **Prove it on the first build.** The leg's test total in
   `python3 scripts/jenkins.py status` must match the runner's own totals.
 
@@ -222,5 +215,20 @@ schedules it.
   services; keep those outside ordinary CI verification.
 - A build brings or selects its own toolchain and never installs software on
   the build machine.
+
+### Test report checks
+
+Trace each test step through the project's runner to the JUnit files
+the provider imports. Use its existing reporter or converter. Check the
+actual output paths and case names, including parameterised cases.
+
+- For native JUnit reporters such as Vitest and pytest, configure the XML
+  output and verify the published counts.
+- If Node emits cases outside a suite, use the project's normalisation
+  step even after a failing run. Preserve the runner's failure status and
+  fail if conversion fails. A successful converter cannot clear a test failure.
+- For Xcode result bundles, check how the project converts `.xcresult`
+  cases to JUnit, for example via `xcrun xcresulttool`. Keep the original
+  evidence available for diagnosis according to the project's retention rules.
 
 *Generated from `npomfret/agent-standards`. Edit the standard there, not this copy.*

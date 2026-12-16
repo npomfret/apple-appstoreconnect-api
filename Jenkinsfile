@@ -1,7 +1,7 @@
 // CI on the estate Jenkins. The shared `snowmonkey` library (operations repository
 // npomfret/snowmonkey-proxy-common, jenkins-pilot/library/) owns how legs run:
-// one exact revision, an empty workspace per leg, branch polling and a 22:00
-// Europe/London nightly.
+// one exact revision, an empty workspace per leg, branch polling and a nightly
+// scheduled by jenkins-pilot/repositories.json.
 //
 // A green build proves the library and CLI compile, every TypeScript test source
 // type-checks, and the unit suite passes against that day's npm registry and the
