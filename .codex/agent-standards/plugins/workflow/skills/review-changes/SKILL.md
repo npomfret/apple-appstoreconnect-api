@@ -9,7 +9,8 @@ Implementers wait for the verdict. Assigned reviewers perform the checks themsel
 
 Have significant work independently reviewed before commit. This covers behaviour, refactors, tests, configuration and tooling. Trivial wording, formatting and task-only edits are exempt.
 
-- Implementers spawn a project reviewer or `change-reviewer` (Codex `spawn_agent`, Claude Agent tool). Use `database-change-reviewer` for schema, SQL or migrations and `ui-change-reviewer` for screens, components or copy.
+- Before naming a reviewer, check `AGENTS.md` for required project reviews and verify which agents are available in this harness (Codex project definitions in `.codex/agents/`, Claude project agents and enabled plugins). Include all required project reviews.
+- Implementers spawn an independent reviewer (Codex `spawn_agent`, Claude Agent tool). Use `database-change-reviewer` for schema, SQL or migrations and `ui-change-reviewer` for screens, components or copy when configured. If no specialist matches, select `change-reviewer`. Name only available agents.
 - Supply the diff, files or revision range, success criteria, relevant patterns, reuse evidence and reasons for departures. Flag unverified assumptions.
 - Reviewers independently check scope coverage, comparable code and tests, and any duplicated or bypassed mechanisms. Search relevant workspaces and shared packages by purpose and name, inspect callers and widen uncertain searches. Report searches, relevant callers and pattern comparisons. Require prior agreement for duplication. Shared standards override conflicting precedent.
 - Trace required inputs from validation through producers and callers. Reject effects before validation, undocumented defaults or absence, unchecked casts and concealed failures even when tests pass. Require repairs in scope and concrete plans for independent violations.
@@ -18,6 +19,6 @@ Have significant work independently reviewed before commit. This covers behaviou
 
 ## Rule sources by change type
 
-The reviewer loads the applicable skill before judging, by what the diff touches: tests (`test-design`, plus `browser-testing` or `ios-ui-testing`), UI (`ui-implementation`, `web-factoring`), SQL or schema (`database`), logging or error paths (`auditing`), scripts (`scripting`), configuration or secrets (`runtime-configuration`), HTTP (`http-boundaries`), async or cached state (`stateful-workflows`), application contracts, structure and dependencies (`application-design`), CI (the project’s applicable build-configuration skill), gates and lint (`verification-gates`).
+The reviewer loads the applicable skills available in the project before judging. Check project guidance for local equivalents. Select by what the diff touches: tests (`test-design`, plus `browser-testing` or `ios-ui-testing`), UI (`ui-implementation`, `web-factoring`), SQL or schema (`database`), logging or error paths (`auditing`), scripts (`scripting`), configuration or secrets (`runtime-configuration`), HTTP (`http-boundaries`), async or cached state (`stateful-workflows`), application contracts, structure and dependencies (`application-design`), CI (the project’s applicable build-configuration skill), gates and lint (`verification-gates`).
 
 *Generated from `npomfret/agent-standards`. Edit the standard there, not this copy.*

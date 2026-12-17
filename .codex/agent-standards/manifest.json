@@ -165,7 +165,7 @@
     },
     ".codex/agent-standards/plugins/workflow/.claude-plugin/plugin.json": {
       "source": "plugin:workflow@npomfret/.claude-plugin/plugin.json",
-      "sha256": "40a99f45b99ab8488983151308190156d7498e6df9906ce5bc5563d1f0b49d27",
+      "sha256": "4aa25bf2b384c944e7dff03c5f3d82c7a265991837d2ab2e15c887a95626353b",
       "link": false,
       "executable": false
     },
@@ -195,13 +195,13 @@
     },
     ".codex/agent-standards/plugins/workflow/skills/git-delivery/SKILL.md": {
       "source": "plugin:workflow@npomfret/skills/git-delivery/SKILL.md",
-      "sha256": "0ea0dffcc44f5dbbbd83075be0f2eefdd08290649552bb1e2ed101cf9b54b276",
+      "sha256": "904d5c0b4a31a54eaef0c01025f4a8098ea528ff058960b2e4fdc1c2a5137983",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/workflow/skills/review-changes/SKILL.md": {
       "source": "plugin:workflow@npomfret/skills/review-changes/SKILL.md",
-      "sha256": "fc69e7b1512fd9888de6f09c847e2de0af7298ea0f66b7dd5a4da242ab5f4263",
+      "sha256": "c24f11cd2fb97c9a1c191fde867f5338b6c6e65581a7e7384a613a2e7fa859b1",
       "link": false,
       "executable": false
     },
@@ -213,7 +213,7 @@
     },
     ".codex/agent-standards/plugins/workflow/skills/verification-gates/SKILL.md": {
       "source": "plugin:workflow@npomfret/skills/verification-gates/SKILL.md",
-      "sha256": "227fe180d96bccfbff097af2021b68a2ac454ab91c44f4054eb2ba87d4667a73",
+      "sha256": "e76eacdc430d0cbce9dd9b96eebe6a2086e3f4ac456b6bba6110928992d64602",
       "link": false,
       "executable": false
     },
@@ -231,7 +231,7 @@
     },
     ".codex/agents/change-reviewer.toml": {
       "source": "plugin:workflow@npomfret/agents/change-reviewer.md",
-      "sha256": "aa778ce1a5236d68f3c10361012299d91950b7e7b0c21aaf9e4712a7becede85",
+      "sha256": "e7b75ec1c4fd0e7ca5047b8072b2bca1102231b57ca59f1de1f896c917959957",
       "link": false,
       "executable": false
     },
@@ -249,7 +249,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "701ddac065572cf3d9215e95d8ad23b94f7258b7020db0b50cf965e67662ac2d",
+      "sha256": "22a8fabf244f583b73fca727ad7ad74030bed5209c279ccc4369fe1fe402aee2",
       "link": false,
       "executable": false
     },

@@ -5,7 +5,7 @@ description: Updating repositories and delivering work through Git. Use when ask
 
 # Git delivery
 
-For deployments and releases, read `docs/deployment.md` before choosing commands. Check whether a push already triggers delivery. Follow the project’s verification and recovery procedure.
+Before pushing, check the project instructions and `docs/deployment.md` where present for automatic delivery and release restrictions. For deployments and releases, confirm the project supports the requested operation and follow its verification and recovery procedure. If no procedure exists, report the gap before attempting deployment.
 
 Before committing significant work, use `review-changes` and confirm an independent reviewer returned a verdict.
 
