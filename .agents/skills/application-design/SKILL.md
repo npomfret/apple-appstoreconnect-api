@@ -5,6 +5,8 @@ description: Structure of application code. Use when adding or changing behaviou
 
 # Application design
 
+For a feature, check the local workflow and domain rules in `AGENTS.md` and linked guides. Define the observable result and failure cases, trace the existing path from input to consumers, and identify the smallest complete change. Use `docs/testing.md` and `verification-gates` to select evidence for affected paths.
+
 Use with `stateful-workflows` when behaviour changes over time, `runtime-configuration` when settings are read, and `ui-implementation` for screens.
 
 Construct dependencies at the program's entry point and inject them. Static application state is not allowed.

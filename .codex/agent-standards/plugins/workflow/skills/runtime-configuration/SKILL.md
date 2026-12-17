@@ -1,11 +1,13 @@
 ---
 name: runtime-configuration
-description: How code gets settings, credentials and identity. Use when adding a setting or flag, connecting to a service, reading an API key, service account or endpoint, touching .env or environment variables, choosing which account or project is used, or handling secrets. Applies to servers, scripts and native or client apps. Not for build-server token handling.
+description: Local stack startup and shutdown, target isolation, settings, credentials and identity. Use when adding a setting or flag, connecting to a service, reading an API key, service account or endpoint, touching .env or environment variables, choosing which account or project is used, or handling secrets. Applies to servers, scripts and native or client apps. Not for build-server token handling.
 ---
 
 # Runtime configuration
 
 Read `docs/configuration.md` before selecting a target, configuration file or validation command.
+
+For local work, follow the guide’s launch and cleanup procedure. Identify the selected services, data stores and external connections before starting or resetting anything. Check for existing processes and user-owned state. Verify readiness against the intended target and stop only resources started for this task. Use `docs/troubleshooting.md` to investigate startup failures.
 
 ### Explicit file-based configuration
 
