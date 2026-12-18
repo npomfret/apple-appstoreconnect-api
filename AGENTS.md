@@ -28,6 +28,7 @@ Canonical commands: `npm ci`, `npm run typecheck`, `npm run build`, `npm test`, 
 - Significant work (behaviour, refactors, tests, configuration or tooling) requires independent review before commit. Use `review-changes` to spawn a project reviewer or `change-reviewer`. Require every reviewer to check coverage, reuse, patterns and data contracts independently. Resolve findings and report the reviewer and verdict.
 - Keep repositories private and the shared checkout on its default branch. Isolate work as needed. Preserve others’ changes, including across stashes. Stage only yours.
 - Load `git-delivery` before updating or landing. For updates use `git pull --rebase --autostash` and resolve both conflict stages. Commit verified, reviewed work, land with `git merge --ff-only` and push only to the remote default branch without asking. Confirm delivery and remove task branches and worktrees. Force-push permitted, prefer `--force-with-lease`.
+- Read `docs/ci.md` for CI. Load only `ci-builds` for status, failures and build operations. Load `ci` only when editing pipeline configuration.
 
 - Be concise. Explain the problem, recommend the best technical solution first regardless of cost, and summarise trade-offs.
 - Challenge questionable assumptions with evidence. Explain decisions before asking one question at a time with bullet options. Answer informational questions and act on requests.

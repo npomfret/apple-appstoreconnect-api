@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash, Skill
 skills:
   - coding:investigate-failure
   - auditing:auditing
-  - jenkins:jenkins-builds
+  - ci:ci-builds
 ---
 
 Collect evidence with the project's maintained collection scripts into tmp/logs, reproduce the failure, and test one explicit hypothesis at a time, removing failed experiments before the next. Keep bounded excerpts, not whole logs, in your report, with the log paths. Preserve original errors, stacks and causes, and redact secrets. Do not edit application code. Return: symptom, evidence with paths, reproduction steps, hypothesis tested and result, and what remains unknown.

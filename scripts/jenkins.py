@@ -112,6 +112,15 @@ def load_settings(start: Path) -> Settings:
         raw = json.loads(candidate.read_text())
     except json.JSONDecodeError as error:
         raise Failure(f"{candidate} is not valid JSON: {error}") from error
+    if not isinstance(raw, dict):
+        raise Failure(f"{candidate} must contain an object")
+    for key in ("branch", "logDir", "host", "baseUrl"):
+        if key in raw and (not isinstance(raw[key], str) or not raw[key].strip()):
+            raise Failure(f"{candidate} needs a non-empty string for {key}")
+    if "tokenFiles" in raw:
+        files = raw["tokenFiles"]
+        if not isinstance(files, list) or not files or not all(isinstance(p, str) and p.strip() for p in files):
+            raise Failure(f"{candidate} needs a non-empty list of paths for tokenFiles")
     unknown = set(raw) - {"folder", "branch", "logDir", "host", "baseUrl", "tokenFiles"}
     if unknown:
         raise Failure(f"{candidate} has unknown keys {sorted(unknown)}")

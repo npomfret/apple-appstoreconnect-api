@@ -67,8 +67,9 @@
     "workflow@npomfret": true,
     "localization@npomfret": false,
     "apple-shipping@npomfret": false,
-    "jenkins@npomfret": true,
-    "taste-skill@npomfret": false
+    "jenkins@npomfret": false,
+    "taste-skill@npomfret": false,
+    "ci@npomfret": true
   },
   "enabledMcpjsonServers": ["webstorm"],
   "extraKnownMarketplaces": {
