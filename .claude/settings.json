@@ -69,7 +69,8 @@
     "apple-shipping@npomfret": false,
     "jenkins@npomfret": false,
     "taste-skill@npomfret": false,
-    "ci@npomfret": true
+    "ci@npomfret": true,
+    "blender-agent-skills@npomfret": false
   },
   "enabledMcpjsonServers": ["webstorm"],
   "extraKnownMarketplaces": {
